@@ -1,0 +1,98 @@
+{
+  "sourceImage": "E:\\development\\bose-speaker-procedural\\reference\\bose-speaker.png",
+  "zonesDir": "E:\\development\\bose-speaker-procedural\\review\\detail-grid",
+  "detailInventory": {
+    "scanMethod": "grid-3x3",
+    "targetMinDetails": 6,
+    "details": [
+      {
+        "id": "shell-rounded-rim",
+        "kind": "bevel",
+        "description": "Continuous soft radius around the enclosure and end caps.",
+        "region": {"x": 0.11, "y": 0.30, "width": 0.78, "height": 0.42, "units": "normalized"},
+        "scale": "macro edge radius about 7 percent of body height",
+        "affects": "geometry silhouette and highlight rolloff",
+        "mapsTo": {"type": "component.localFeatures", "ref": "enclosure-shell:rounded-rim"},
+        "evidenceRef": "full-object-shell",
+        "confidence": 0.94
+      },
+      {
+        "id": "front-double-bezel",
+        "kind": "ridge",
+        "description": "Two nested rounded rectangular rims frame the grille.",
+        "region": {"x": 0.12, "y": 0.36, "width": 0.77, "height": 0.35, "units": "normalized"},
+        "scale": "meso bands at 1.5 and 3 percent of body height",
+        "affects": "front depth hierarchy",
+        "mapsTo": {"type": "component.localFeatures", "ref": "front-bezel:double-rim"},
+        "evidenceRef": "front-frame",
+        "confidence": 0.96
+      },
+      {
+        "id": "grille-perforation-field",
+        "kind": "hole",
+        "description": "Dense circular perforations cover the grille.",
+        "region": {"x": 0.14, "y": 0.39, "width": 0.72, "height": 0.28, "units": "normalized"},
+        "scale": "micro holes around 1 percent of grille height",
+        "affects": "grille tactile response and transparency",
+        "mapsTo": {"type": "component.localFeatures", "ref": "front-grille:perforation-field"},
+        "evidenceRef": "front-grille",
+        "confidence": 0.98
+      },
+      {
+        "id": "bose-wordmark",
+        "kind": "decal",
+        "description": "Centered pale silver BOSE wordmark sits on the grille plane.",
+        "region": {"x": 0.34, "y": 0.45, "width": 0.22, "height": 0.09, "units": "normalized"},
+        "scale": "about 22 percent of grille width",
+        "affects": "brand identity",
+        "mapsTo": {"type": "material.localOverrides", "ref": "logo-material:front-wordmark"},
+        "evidenceRef": "front-logo",
+        "confidence": 0.99
+      },
+      {
+        "id": "control-panel-seam",
+        "kind": "seam",
+        "description": "A shallow rounded rectangular recess occupies the top center.",
+        "region": {"x": 0.29, "y": 0.28, "width": 0.39, "height": 0.13, "units": "normalized"},
+        "scale": "meso recess around 1 percent of body height",
+        "affects": "top surface construction",
+        "mapsTo": {"type": "component.localFeatures", "ref": "top-control-deck:recess-seam"},
+        "evidenceRef": "top-panel",
+        "confidence": 0.86
+      },
+      {
+        "id": "rubber-button-row",
+        "kind": "ridge",
+        "description": "Six low-profile rubber keys form a centered linear control row.",
+        "region": {"x": 0.31, "y": 0.31, "width": 0.36, "height": 0.07, "units": "normalized"},
+        "scale": "six meso keys with narrow gaps",
+        "affects": "top control recognition and interaction",
+        "mapsTo": {"type": "component.localFeatures", "ref": "button-row:raised-keys"},
+        "evidenceRef": "top-buttons",
+        "confidence": 0.82
+      },
+      {
+        "id": "satin-shell-response",
+        "kind": "gloss",
+        "description": "Dark charcoal shell has a broad satin highlight and subtle grain.",
+        "region": {"x": 0.12, "y": 0.28, "width": 0.77, "height": 0.44, "units": "normalized"},
+        "scale": "micro grain plus broad grazing highlight",
+        "affects": "shell material",
+        "mapsTo": {"type": "material.localOverrides", "ref": "shell-material:satin-highlight"},
+        "evidenceRef": "shell-top-and-side",
+        "confidence": 0.88
+      },
+      {
+        "id": "contact-shadow",
+        "kind": "stain",
+        "description": "Soft neutral contact shadow grounds the speaker.",
+        "region": {"x": 0.11, "y": 0.66, "width": 0.78, "height": 0.08, "units": "normalized"},
+        "scale": "broad low-opacity ground shadow",
+        "affects": "lighting and grounding",
+        "mapsTo": {"type": "material.localOverrides", "ref": "ground-shadow:soft-contact"},
+        "evidenceRef": "object-base",
+        "confidence": 0.91
+      }
+    ]
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "targetName": "Bose Compact Speaker",
+  "sourceImage": "E:\\development\\bose-speaker-procedural\\reference\\bose-speaker.png",
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "compact portable loudspeaker",
+      "primaryDomain": "object",
+      "formLanguage": ["hard-surface", "geometric", "softened-rectilinear"],
+      "structureKind": ["compound object", "layered shell", "repeated modules"],
+      "motionPotential": ["whole-object transform", "detachable front assembly"],
+      "materialFamilies": ["satin polymer", "painted metal mesh", "matte rubber", "brushed logo insert"],
+      "notes": "Observed from a single front-right three-quarter product image. Visible geometry is reliable; rear I/O, underside and internal driver layout are inferred."
+    },
+    "complexity": {
+      "tier": "moderate",
+      "scores": {
+        "silhouetteComplexity": 1,
+        "componentCount": 2,
+        "hierarchyDepth": 2,
+        "repetitionDensity": 3,
+        "materialLayerCount": 2,
+        "localDetailDensity": 2,
+        "occlusionRisk": 1,
+        "actionReadinessNeed": 2
+      },
+      "estimatedCounts": {
+        "macroComponents": 4,
+        "mesoComponents": 7,
+        "microFeatureGroups": 7,
+        "materialLayers": 5,
+        "repetitionSystems": 2
+      },
+      "reasoning": [
+        "The silhouette is simple, but the front grille perforation field, layered bezel, recessed control deck and button/icon system require moderate structural depth.",
+        "The object is suitable for procedural reconstruction because its major surfaces are rounded rectangular solids and repeated holes."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "moderate",
+      "minimumComponentLevels": [
+        "macro",
+        "meso"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "Moderate depth is required to keep the shell, grille, bezel, control deck and buttons independently explodable and clickable."
+    },
+    "unknownsToResolveBeforeImplementation": [
+      "Rear I/O ports and their exact placement are hidden; use a restrained inferred service panel.",
+      "Underside feet and charging contacts are hidden; use four low-profile rubber feet only.",
+      "Exact product dimensions are not supplied; preserve image-derived proportions rather than manufacturing dimensions.",
+      "Internal driver geometry is hidden behind the grille and is represented as dark low-confidence discs."
+    ],
+    "detailInventory": {
+      "scanMethod": "grid-3x3",
+      "targetMinDetails": 6,
+      "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+      "details": [
+        {
+          "id": "shell-rounded-rim",
+          "kind": "bevel",
+          "description": "Continuous soft radius around the enclosure and end caps catches a narrow studio highlight.",
+          "region": {"x": 0.11, "y": 0.30, "width": 0.78, "height": 0.42, "units": "normalized"},
+          "scale": "macro edge radius about 7 percent of body height",
+          "affects": "geometry silhouette and highlight rolloff",
+          "mapsTo": {"type": "component.localFeatures", "ref": "enclosure-shell:rounded-rim"},
+          "evidenceRef": "full-object-shell",
+          "confidence": 0.94
+        },
+        {
+          "id": "front-double-bezel",
+          "kind": "ridge",
+          "description": "Two nested rounded rectangular rims frame the front grille with a shallow recessed seam.",
+          "region": {"x": 0.12, "y": 0.36, "width": 0.77, "height": 0.35, "units": "normalized"},
+          "scale": "meso bands at 1.5 and 3 percent of body height",
+          "affects": "front depth hierarchy",
+          "mapsTo": {"type": "component.localFeatures", "ref": "front-bezel:double-rim"},
+          "evidenceRef": "front-frame",
+          "confidence": 0.96
+        },
+        {
+          "id": "grille-perforation-field",
+          "kind": "hole",
+          "description": "Dense uniform circular perforations cover the grille, with perspective compression toward the right side.",
+          "region": {"x": 0.14, "y": 0.39, "width": 0.72, "height": 0.28, "units": "normalized"},
+          "scale": "micro holes around 1 percent of grille height",
+          "affects": "grille tactile response and transparency",
+          "mapsTo": {"type": "component.localFeatures", "ref": "front-grille:perforation-field"},
+          "evidenceRef": "front-grille",
+          "confidence": 0.98
+        },
+        {
+          "id": "bose-wordmark",
+          "kind": "decal",
+          "description": "Centered pale silver BOSE wordmark sits on the grille plane with slight luminous contrast.",
+          "region": {"x": 0.34, "y": 0.45, "width": 0.22, "height": 0.09, "units": "normalized"},
+          "scale": "about 22 percent of grille width",
+          "affects": "brand identity",
+          "mapsTo": {"type": "material.localOverrides", "ref": "logo-material:front-wordmark"},
+          "evidenceRef": "front-logo",
+          "confidence": 0.99
+        },
+        {
+          "id": "control-panel-seam",
+          "kind": "seam",
+          "description": "Large shallow rounded rectangular control recess occupies the top center.",
+          "region": {"x": 0.29, "y": 0.28, "width": 0.39, "height": 0.13, "units": "normalized"},
+          "scale": "meso recess around 1 percent of body height",
+          "affects": "top surface construction",
+          "mapsTo": {"type": "component.localFeatures", "ref": "top-control-deck:recess-seam"},
+          "evidenceRef": "top-panel",
+          "confidence": 0.86
+        },
+        {
+          "id": "rubber-button-row",
+          "kind": "ridge",
+          "description": "Six low-profile rubber keys form a centered linear control row with small icon marks.",
+          "region": {"x": 0.31, "y": 0.31, "width": 0.36, "height": 0.07, "units": "normalized"},
+          "scale": "six meso keys with narrow gaps",
+          "affects": "top control recognition and interaction",
+          "mapsTo": {"type": "component.localFeatures", "ref": "button-row:raised-keys"},
+          "evidenceRef": "top-buttons",
+          "confidence": 0.82
+        },
+        {
+          "id": "satin-shell-response",
+          "kind": "gloss",
+          "description": "Dark charcoal enclosure has satin dielectric response with subtle roughness variation, not metallic mirror reflection.",
+          "region": {"x": 0.12, "y": 0.28, "width": 0.77, "height": 0.44, "units": "normalized"},
+          "scale": "micro grain plus broad grazing highlight",
+          "affects": "shell material",
+          "mapsTo": {"type": "material.localOverrides", "ref": "shell-material:satin-highlight"},
+          "evidenceRef": "shell-top-and-side",
+          "confidence": 0.88
+        },
+        {
+          "id": "contact-shadow",
+          "kind": "stain",
+          "description": "Soft neutral contact shadow grounds the speaker without a hard dark edge.",
+          "region": {"x": 0.11, "y": 0.66, "width": 0.78, "height": 0.08, "units": "normalized"},
+          "scale": "broad low-opacity ground shadow",
+          "affects": "lighting and grounding",
+          "mapsTo": {"type": "material.localOverrides", "ref": "ground-shadow:soft-contact"},
+          "evidenceRef": "object-base",
+          "confidence": 0.91
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "proportions": {
+        "headUnit": 0.0,
+        "torso": 0.0,
+        "legs": 0.0,
+        "shoulderWidth": 0.0,
+        "hipWidth": 0.0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0.0,
+        "eyeSpacing": 0.0,
+        "noseBase": 0.0,
+        "mouthLine": 0.0,
+        "hairline": 0.0
+      },
+      "features": [],
+      "confidence": 0.0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "E:\\development\\bose-speaker-procedural\\reference\\bose-speaker.png"
+  },
+  "qualityContract": {
+    "qualityBar": "moderate",
+    "definitionOfDone": [
+      "The model reads immediately as the pictured compact BOSE speaker from the reference three-quarter view and remains volumetric from side and top views.",
+      "The enclosure, front bezel, perforated grille, control deck, buttons and logo are independent named assemblies with stable pivots.",
+      "The model supports deterministic review views, orbit interaction, part picking and a scale-based exploded layout."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 4,
+      "mesoComponents": 6,
+      "microFeatureGroups": 6,
+      "materialLayers": 5,
+      "repetitionSystems": 2,
+      "reviewViewpoints": 4
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "authoringInstruction": "Fill observed object class, complexity reasoning, featureGroups, visualDeltaChecks, and unknowns before generating or implementing ObjectSculptSpec.",
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "Bose Compact Speaker portable speaker rounded enclosure perforated metal grille satin black plastic rubber PBR",
+    "index": {
+      "status": "rebuilt",
+      "reason": "missing",
+      "fingerprint": "ac4f0bc9028e34083dbb5d5531ae3df7699c8e7641d5f8e6d42e7492ea1be1d0"
+    },
+    "matches": [
+      {
+        "record_id": "core.description-pbr-vocabulary-caption-calibration",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.description_conventions[7]",
+        "score": 5.5504900701,
+        "snippets": [
+          "... trúc, không chỉ văn xuôi. Recognition cues: A reconstruction-ready description states measured-style values, e.g. 'raw metal reflectance sRGB 180-255' or 'dielectric F0 ≈ 0.04', not just 'shiny' or 'metallic-looking' Dấu hiệu nhận diện: ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.description_conventions[7]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      },
+      {
+        "record_id": "core.shader-mapping-capsulegeometry-rounded-edge-components",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.rendering_shader_mapping[6]",
+        "score": 5.386043518442,
+        "snippets": [
+          "Maps to components with hemispherical rounded ends. Ánh xạ tới các bộ phận có đầu bo tròn dạng bán cầu. Recognition cues: Rod-like part with distinctly rounded (not flat-cut) ends, e.g. a knife spine or a safety lever Dấu hiệu nhận diện: Bộ phận ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.rendering_shader_mapping[6]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      },
+      {
+        "record_id": "core.pbr-hand-painted-vs-pbr-texture",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.material_pbr[12]",
+        "score": 4.661903223664,
+        "snippets": [
+          "... baked directly into color (static, stylized) from textures that respond dynamically to scene lighting via separate PBR channels. Phân biệt kết cấu có ánh sáng được nướng trực tiếp vào màu (tĩnh, cách điệu) với kết cấu phản hồi động ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.material_pbr[12]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      }
+    ]
+  }
+}

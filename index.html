@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e9e9e5" />
+    <meta name="description" content="Procedural Three.js reconstruction of a compact BOSE speaker." />
+    <link rel="icon" href="/reference/bose-speaker.png" />
+    <title>BOSE | Procedural Object Study</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive 3D model of a compact BOSE speaker"></canvas>
+
+      <header class="masthead">
+        <div class="identity">
+          <span class="wordmark">BOSE</span>
+          <span class="divider"></span>
+          <span class="descriptor">Procedural object study</span>
+        </div>
+        <div class="status" aria-label="Renderer status">
+          <span class="status-dot"></span>
+          <span>Realtime</span>
+        </div>
+      </header>
+
+      <aside class="part-readout" aria-live="polite">
+        <span class="eyebrow">Selected component</span>
+        <h1 id="part-name">Complete assembly</h1>
+        <div class="part-meta">
+          <span id="part-level">MACRO</span>
+          <span id="part-material">SATIN POLYMER</span>
+          <span id="part-confidence">94% EVIDENCE</span>
+        </div>
+      </aside>
+
+      <figure class="reference-panel" id="reference-panel" aria-label="Source reference">
+        <img src="/reference/bose-speaker.png" alt="Source image of the BOSE compact speaker" />
+        <figcaption>Source reference</figcaption>
+      </figure>
+
+      <nav class="view-switcher" aria-label="Camera view">
+        <button type="button" data-view="reference" class="active">Reference</button>
+        <button type="button" data-view="front">Front</button>
+        <button type="button" data-view="top">Top</button>
+        <button type="button" data-view="rear">Rear</button>
+      </nav>
+
+      <div class="tool-dock" aria-label="Model controls">
+        <button type="button" class="icon-button active" id="rotate-toggle" title="Pause turntable" aria-label="Pause turntable">
+          <i data-lucide="pause"></i>
+        </button>
+        <button type="button" class="icon-button" id="explode-toggle" title="Exploded view" aria-label="Exploded view">
+          <i data-lucide="layers-3"></i>
+        </button>
+        <button type="button" class="icon-button active" id="reference-toggle" title="Toggle reference" aria-label="Toggle reference">
+          <i data-lucide="image"></i>
+        </button>
+        <span class="dock-rule"></span>
+        <button type="button" class="icon-button" id="reset-view" title="Reset view" aria-label="Reset view">
+          <i data-lucide="rotate-ccw"></i>
+        </button>
+      </div>
+
+      <div class="interaction-hint">
+        <i data-lucide="move-3d"></i>
+        <span>Drag to orbit</span>
+        <span class="hint-rule"></span>
+        <i data-lucide="mouse"></i>
+        <span>Scroll to zoom</span>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="loading-line"></div>
+        <span>Building procedural assembly</span>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

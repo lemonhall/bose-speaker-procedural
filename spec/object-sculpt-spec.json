@@ -1,0 +1,3926 @@
+{
+  "targetName": "Bose Compact Speaker",
+  "targetId": "bose-compact-speaker",
+  "schemaVersion": "2.1",
+  "terminologyProfile": {
+    "domain": "real-time procedural Three.js asset",
+    "geometryTerms": [
+      "silhouette",
+      "topology",
+      "primitive",
+      "bevel",
+      "chamfer",
+      "taper",
+      "bend",
+      "boolean cut",
+      "edge loop",
+      "surface normal",
+      "displacement"
+    ],
+    "materialTerms": [
+      "albedo",
+      "baseColor",
+      "roughness",
+      "metalness",
+      "normal map",
+      "bump map",
+      "ambient occlusion",
+      "cavity dirt",
+      "edge wear",
+      "clearcoat"
+    ],
+    "lightingTerms": [
+      "key light",
+      "fill light",
+      "rim light",
+      "HDRI/environment reflection",
+      "contact shadow"
+    ],
+    "descriptionRule": "Use measurable 3D graphics terms. Avoid vague words unless they are paired with concrete geometry/material/shader parameters."
+  },
+  "sourceImage": "E:\\development\\bose-speaker-procedural\\reference\\bose-speaker.png",
+  "referenceCamera": {
+    "solved": true,
+    "fovDegrees": 32,
+    "aspect": 1,
+    "orientation": {
+      "yaw": 34,
+      "pitch": -18,
+      "roll": 0
+    },
+    "positionHint": [
+      8.8,
+      4.8,
+      10.8
+    ],
+    "note": "Image-derived three-quarter studio camera. Exact calibration is approximate because product dimensions and EXIF camera data are unavailable."
+  },
+  "suitability": "conditional",
+  "scores": {
+    "object_isolation": 3,
+    "silhouette_readability": 3,
+    "depth_inference": 2,
+    "primitive_decomposition": 3,
+    "material_procedurality": 3,
+    "occlusion_risk": 2,
+    "interaction_fit": 3
+  },
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "compact portable loudspeaker",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "hard-surface",
+        "geometric",
+        "softened-rectilinear"
+      ],
+      "structureKind": [
+        "compound object",
+        "layered shell",
+        "repeated modules"
+      ],
+      "motionPotential": [
+        "whole-object transform",
+        "detachable front assembly"
+      ],
+      "materialFamilies": [
+        "satin polymer",
+        "painted metal mesh",
+        "matte rubber",
+        "brushed logo insert"
+      ],
+      "notes": "Observed from a single front-right three-quarter product image. Visible geometry is reliable; rear I/O, underside and internal driver layout are inferred."
+    },
+    "complexity": {
+      "tier": "moderate",
+      "scores": {
+        "silhouetteComplexity": 1,
+        "componentCount": 2,
+        "hierarchyDepth": 2,
+        "repetitionDensity": 3,
+        "materialLayerCount": 2,
+        "localDetailDensity": 2,
+        "occlusionRisk": 1,
+        "actionReadinessNeed": 2
+      },
+      "estimatedCounts": {
+        "macroComponents": 4,
+        "mesoComponents": 7,
+        "microFeatureGroups": 7,
+        "materialLayers": 5,
+        "repetitionSystems": 2
+      },
+      "reasoning": [
+        "The silhouette is simple, but the front grille perforation field, layered bezel, recessed control deck and button/icon system require moderate structural depth.",
+        "The object is suitable for procedural reconstruction because its major surfaces are rounded rectangular solids and repeated holes."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "moderate",
+      "minimumComponentLevels": [
+        "macro",
+        "meso"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "Moderate depth is required to keep the shell, grille, bezel, control deck and buttons independently explodable and clickable."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "grid-3x3",
+      "targetMinDetails": 6,
+      "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+      "details": [
+        {
+          "id": "shell-rounded-rim",
+          "kind": "bevel",
+          "description": "Continuous soft radius around the enclosure and end caps catches a narrow studio highlight.",
+          "region": {
+            "x": 0.11,
+            "y": 0.3,
+            "width": 0.78,
+            "height": 0.42,
+            "units": "normalized"
+          },
+          "scale": "macro edge radius about 7 percent of body height",
+          "affects": "geometry silhouette and highlight rolloff",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "enclosure-shell/rounded-rim"
+          },
+          "evidenceRef": "full-object-shell",
+          "confidence": 0.94,
+          "realization": "unreported"
+        },
+        {
+          "id": "front-double-bezel",
+          "kind": "ridge",
+          "description": "Two nested rounded rectangular rims frame the front grille with a shallow recessed seam.",
+          "region": {
+            "x": 0.12,
+            "y": 0.36,
+            "width": 0.77,
+            "height": 0.35,
+            "units": "normalized"
+          },
+          "scale": "meso bands at 1.5 and 3 percent of body height",
+          "affects": "front depth hierarchy",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "front-bezel/double-rim"
+          },
+          "evidenceRef": "front-frame",
+          "confidence": 0.96,
+          "realization": "unreported"
+        },
+        {
+          "id": "grille-perforation-field",
+          "kind": "hole",
+          "description": "Dense uniform circular perforations cover the grille, with perspective compression toward the right side.",
+          "region": {
+            "x": 0.14,
+            "y": 0.39,
+            "width": 0.72,
+            "height": 0.28,
+            "units": "normalized"
+          },
+          "scale": "micro holes around 1 percent of grille height",
+          "affects": "grille tactile response and transparency",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "front-grille/perforation-field"
+          },
+          "evidenceRef": "front-grille",
+          "confidence": 0.98,
+          "realization": "unreported"
+        },
+        {
+          "id": "bose-wordmark",
+          "kind": "decal",
+          "description": "Centered pale silver BOSE wordmark sits on the grille plane with slight luminous contrast.",
+          "region": {
+            "x": 0.34,
+            "y": 0.45,
+            "width": 0.22,
+            "height": 0.09,
+            "units": "normalized"
+          },
+          "scale": "about 22 percent of grille width",
+          "affects": "brand identity",
+          "mapsTo": {
+            "type": "material.localOverrides",
+            "ref": "logo-panel/front-wordmark"
+          },
+          "evidenceRef": "front-logo",
+          "confidence": 0.99,
+          "realization": "unreported"
+        },
+        {
+          "id": "control-panel-seam",
+          "kind": "seam",
+          "description": "Large shallow rounded rectangular control recess occupies the top center.",
+          "region": {
+            "x": 0.29,
+            "y": 0.28,
+            "width": 0.39,
+            "height": 0.13,
+            "units": "normalized"
+          },
+          "scale": "meso recess around 1 percent of body height",
+          "affects": "top surface construction",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "top-control-deck/recess-seam"
+          },
+          "evidenceRef": "top-panel",
+          "confidence": 0.86,
+          "realization": "unreported"
+        },
+        {
+          "id": "rubber-button-row",
+          "kind": "ridge",
+          "description": "Six low-profile rubber keys form a centered linear control row with small icon marks.",
+          "region": {
+            "x": 0.31,
+            "y": 0.31,
+            "width": 0.36,
+            "height": 0.07,
+            "units": "normalized"
+          },
+          "scale": "six meso keys with narrow gaps",
+          "affects": "top control recognition and interaction",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "button-row/raised-keys"
+          },
+          "evidenceRef": "top-buttons",
+          "confidence": 0.82,
+          "realization": "unreported"
+        },
+        {
+          "id": "satin-shell-response",
+          "kind": "gloss",
+          "description": "Dark charcoal enclosure has satin dielectric response with subtle roughness variation, not metallic mirror reflection.",
+          "region": {
+            "x": 0.12,
+            "y": 0.28,
+            "width": 0.77,
+            "height": 0.44,
+            "units": "normalized"
+          },
+          "scale": "micro grain plus broad grazing highlight",
+          "affects": "shell material",
+          "mapsTo": {
+            "type": "material.localOverrides",
+            "ref": "shell-material/satin-highlight"
+          },
+          "evidenceRef": "shell-top-and-side",
+          "confidence": 0.88,
+          "realization": "unreported"
+        },
+        {
+          "id": "contact-shadow",
+          "kind": "stain",
+          "description": "Soft neutral contact shadow grounds the speaker without a hard dark edge.",
+          "region": {
+            "x": 0.11,
+            "y": 0.66,
+            "width": 0.78,
+            "height": 0.08,
+            "units": "normalized"
+          },
+          "scale": "broad low-opacity ground shadow",
+          "affects": "lighting and grounding",
+          "mapsTo": {
+            "type": "material.localOverrides",
+            "ref": "utility-material/soft-contact"
+          },
+          "evidenceRef": "object-base",
+          "confidence": 0.91,
+          "realization": "unreported"
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0,
+      "proportions": {
+        "headUnit": 0,
+        "torso": 0,
+        "legs": 0,
+        "shoulderWidth": 0,
+        "hipWidth": 0
+      },
+      "pose": {
+        "type": "unassessed",
+        "jointAngles": {}
+      },
+      "faceLandmarks": {
+        "eyeLine": 0,
+        "eyeSpacing": 0,
+        "noseBase": 0,
+        "mouthLine": 0,
+        "hairline": 0
+      },
+      "features": [],
+      "confidence": 0,
+      "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+    },
+    "sourceImage": "E:\\development\\bose-speaker-procedural\\reference\\bose-speaker.png"
+  },
+  "qualityContract": {
+    "qualityBar": "moderate",
+    "definitionOfDone": [
+      "The model reads immediately as the pictured compact BOSE speaker from the reference three-quarter view and remains volumetric from side and top views.",
+      "The enclosure, front bezel, perforated grille, control deck, buttons and logo are independent named assemblies with stable pivots.",
+      "The model supports deterministic review views, orbit interaction, part picking and a scale-based exploded layout."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 4,
+      "mesoComponents": 6,
+      "microFeatureGroups": 6,
+      "materialLayers": 5,
+      "repetitionSystems": 2,
+      "reviewViewpoints": 4
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ],
+    "mustNotDo": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md).",
+      "Adjacent components must overlap by at least 0.02 world units at shared seams (source: grimoire/build/geometry_patterns.md).",
+      "Raised or recessed relief and fasteners must be geometry, instanced micro-parts, or displacement; a map alone is an approximation (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "qualityTargets": {
+    "targetFidelity": 0.82,
+    "mustMatch": [
+      "rounded 3.6:1 front silhouette and real enclosure depth",
+      "layered front bezel, perforated grille and top control recess",
+      "dark satin shell, matte rubber controls and charcoal metal grille",
+      "centered BOSE wordmark and six-button control row"
+    ],
+    "niceToHave": [
+      "simplified inferred rear service panel and underside feet",
+      "subtle internal driver shadows behind the grille"
+    ],
+    "fpsTarget": 60,
+    "reviewViewpoints": [
+      "front",
+      "three-quarter",
+      "side",
+      "thickness-axis",
+      "long-axis"
+    ]
+  },
+  "selfCorrectLoop": {
+    "enabled": true,
+    "visualAcceptance": {
+      "reviewer": "ai-vision",
+      "threshold": 0.7,
+      "comparisonArtifactRequired": true,
+      "layerScoresRequired": true,
+      "codePixelDiffIsAcceptanceAuthority": false,
+      "scoringRule": "AI vision must inspect a side-by-side reference/render sheet and score the current pass from 0 to 1. Pixel-diff code may assist diagnostics but cannot approve a pass.",
+      "requiredLayerScores": [
+        "silhouetteProportion",
+        "componentStructure",
+        "formDetail",
+        "materialSurface",
+        "lightingCamera"
+      ],
+      "featureReviewPolicy": {
+        "enabled": true,
+        "reviewUnit": "semantic-subsystem",
+        "maxCriticalFeaturesPerPass": 5,
+        "maxImportantFeaturesPerPass": 3,
+        "criticalDefaultThreshold": 0.8,
+        "importantAverageThreshold": 0.65,
+        "adaptiveEscalation": true,
+        "singleImagePairOnly": true,
+        "selectionRule": "Choose only the most visually salient, identity-defining, user-prioritized, or high-risk semantic systems. Group repeated parts instead of reviewing every mesh. AI vision scores every selected feature from the same full reference/render pair."
+      }
+    },
+    "reviewAfterPasses": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "allowedActions": [
+      "continue",
+      "refine-spec",
+      "refine-code",
+      "request-input",
+      "stop"
+    ],
+    "specRefineTriggers": [
+      "missing component",
+      "wrong primitive family",
+      "wrong proportions",
+      "material layer under-specified",
+      "local feature not traceable to viewEvidence",
+      "reference ambiguity discovered during implementation"
+    ],
+    "codeRefineTriggers": [
+      "spec is adequate but generated geometry/material does not match",
+      "browser render differs from reference",
+      "performance budget exceeded",
+      "lighting hides geometry or material response"
+    ],
+    "stopCriteria": [
+      "target fidelity reached or user accepts current approximation",
+      "remaining gaps require new reference images or manual art"
+    ],
+    "screenshotPolicy": {
+      "requiredForPasses": [
+        "blockout",
+        "structural-pass",
+        "form-refinement",
+        "material-pass",
+        "surface-pass",
+        "lighting-pass",
+        "interaction-pass"
+      ],
+      "preferredCapture": "in-app-browser-screenshot",
+      "fallbackCapture": "user-supplied-screenshot-path",
+      "minimumEvidence": "Each visual pass needs a reference image, rendered screenshot, side-by-side comparison sheet, AI vision score, layer scores, and critique before choosing continue.",
+      "reviewPairRule": "Compare the same camera/viewpoint whenever possible; do not judge a front reference against a random render angle.",
+      "acceptanceAuthority": "AI vision review of the comparison sheet. Code-generated pixel similarity is not sufficient evidence."
+    }
+  },
+  "featureReviewTargets": [
+    {
+      "id": "speaker-shell-silhouette",
+      "name": "Rounded enclosure silhouette and width-height-depth proportions",
+      "tier": "critical",
+      "passIds": [
+        "blockout",
+        "form-refinement"
+      ],
+      "minimumScore": 0.82,
+      "mustPass": true,
+      "componentRefs": [
+        "enclosure-shell"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "front-face-system",
+      "name": "Nested bezel, grille perforation field and centered wordmark",
+      "tier": "critical",
+      "passIds": [
+        "structural-pass",
+        "form-refinement",
+        "surface-pass"
+      ],
+      "minimumScore": 0.82,
+      "mustPass": true,
+      "componentRefs": [
+        "front-assembly",
+        "front-bezel",
+        "front-grille",
+        "logo-panel"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "top-control-system",
+      "name": "Recessed top control deck and six raised keys",
+      "tier": "critical",
+      "passIds": [
+        "structural-pass",
+        "form-refinement"
+      ],
+      "minimumScore": 0.76,
+      "mustPass": true,
+      "componentRefs": [
+        "top-assembly",
+        "top-control-deck",
+        "button-row"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "dark-material-separation",
+      "name": "Readable separation among satin shell, matte rubber and metal grille",
+      "tier": "critical",
+      "passIds": [
+        "material-pass",
+        "lighting-pass"
+      ],
+      "minimumScore": 0.76,
+      "mustPass": true,
+      "componentRefs": [
+        "enclosure-shell",
+        "front-grille",
+        "top-control-deck"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    }
+  ],
+  "sculptPipeline": {
+    "passGateMode": "locked-sequential",
+    "passOrder": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "currentPass": "complete",
+    "completedPasses": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "lastCompletedPass": "optimization-pass",
+    "blockedReason": "all build passes completed",
+    "nextRequiredEvidence": []
+  },
+  "lookDevTargets": {
+    "qualityPriority": "real-time-reference-approximation",
+    "materialPass": {
+      "albedoPaletteRequired": true,
+      "roughnessVariationRequired": true,
+      "normalOrBumpRequired": true,
+      "localOverridesRequired": true,
+      "minimumTextureResolution": 1024,
+      "preferredTextureResolution": 2048,
+      "independentMapChannels": [
+        "albedo",
+        "roughness",
+        "height",
+        "normal",
+        "ambient-occlusion"
+      ],
+      "requiredSurfaceFrequencyBands": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "geometryReliefRequiredWhenSilhouetteAffected": true,
+      "referencePbrExtraction": {
+        "requiredWhenSourceImagePresent": false,
+        "targetThreshold": 0.7,
+        "stopOnLowConfidence": true,
+        "script": "forge/stage1_intake/extract_pbr_evidence.py",
+        "acceptedLimitation": "The black-on-black source and baked studio lighting do not support exact PBR recovery; use observed solid albedo zones plus procedural independent roughness/normal fields."
+      },
+      "mustAvoid": [
+        "single flat albedo per material",
+        "uniform roughness",
+        "albedo texture reused as roughness/height/normal/AO",
+        "single-frequency random noise",
+        "plastic-looking smooth bark, stone, cloth, foliage, or aged material",
+        "local color/detail described only in prose without material masks",
+        "claiming exact PBR recovery when confidence is below the target threshold"
+      ]
+    },
+    "lightingPass": {
+      "requiredTerms": [
+        "key light",
+        "fill light",
+        "rim or environment light",
+        "exposure",
+        "tone mapping",
+        "background",
+        "contact shadow"
+      ],
+      "mustAvoid": [
+        "ambient-only lighting",
+        "flat value range",
+        "missing contact shadow",
+        "reference lighting copied without separating material readability"
+      ]
+    },
+    "screenshotReview": [
+      "Compare albedo palette and local color zones.",
+      "Compare roughness/normal/bump response under light.",
+      "Compare cavity dirt, edge wear, stains, moss, scratches, or other local masks.",
+      "Compare key/fill/rim structure, exposure, tone mapping, background, and contact shadows.",
+      "Capture a neutral-light render to verify material readability without reference lighting.",
+      "Capture a grazing-light close-up to expose flat normals, uniform roughness, tiling, and plastic highlights.",
+      "Capture a reference-matched render from the same camera framing as the source."
+    ]
+  },
+  "actionReadiness": {
+    "contract": "Every macro/meso component should be generated as a stable named Object3D pivot node with a mesh child, action metadata, optional sockets, collider proxy, and destruction metadata.",
+    "defaultRigType": "action-ready-static-rig",
+    "rootMotionNode": "root",
+    "requiredComponentFields": [
+      "id",
+      "parent",
+      "transform",
+      "attachment for child appendages, connectors, limbs, tubes, handles, legs, horns, wings, branches, or cables",
+      "actionProfile.animationRole",
+      "actionProfile.pivot",
+      "actionProfile.collider",
+      "actionProfile.destruction"
+    ],
+    "transformChannels": [
+      "translate",
+      "rotate",
+      "scale",
+      "bend",
+      "twist",
+      "detach",
+      "visibility",
+      "material-state"
+    ],
+    "authoringRules": [
+      "Do not collapse independently movable parts into one mesh.",
+      "Put transforms on component pivot groups, not only on raw meshes.",
+      "For attached child parts, put the pivot at the semantic root/socket and build visible geometry from localStart to localEnd.",
+      "Represent hinge, socket, detachable, and breakable intent even when no animation is implemented yet.",
+      "Use simplified collider proxies for runtime physics instead of visual mesh colliders by default."
+    ],
+    "destructionPolicy": {
+      "defaultBreakable": false,
+      "fractureGroupNaming": "Use stable semantic names such as body-shell, left-hinge, glass-panel, branch-segment.",
+      "debrisStrategy": "Prefer detachable component groups and a small number of procedural fragments over random mesh explosion."
+    }
+  },
+  "assumptions": [
+    "The product is a BOSE SoundLink Mini-style compact speaker; exact generation and manufacturing dimensions are not asserted.",
+    "The enclosure is modeled as a satin dark dielectric shell rather than raw reflective metal because the photograph does not isolate material response.",
+    "Rear ports, underside feet and internal drivers are restrained approximations derived from product-class conventions."
+  ],
+  "coordinateFrame": {
+    "front": "+Z is the perforated grille face",
+    "up": "+Y is the control-deck normal",
+    "scaleReference": "enclosure width = 8.6 scene units; height = 2.3; depth = 2.45"
+  },
+  "silhouette": {
+    "boundingShape": "softened rectangular cuboid with continuous radiused end caps",
+    "aspectRatios": [
+      "width:height = 3.74:1",
+      "depth:height = 1.07:1"
+    ],
+    "symmetry": "bilateral across the vertical center plane; top controls are approximately symmetric",
+    "dominantCurves": [
+      "continuous enclosure corner radius",
+      "nested rounded rectangular front rims"
+    ],
+    "negativeSpaces": [
+      "micro perforation field across the grille",
+      "narrow seam around the control recess"
+    ],
+    "landmarks": [
+      "front grille occupies roughly 88 percent of shell width",
+      "wordmark centered on grille",
+      "control deck centered on top"
+    ]
+  },
+  "viewEvidence": [
+    {
+      "id": "full-object",
+      "view": "primary",
+      "imageRegion": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1,
+        "units": "normalized"
+      },
+      "observations": [
+        "Single compact speaker on a white background, viewed from front-right and above.",
+        "Dark shell, nested front bezel, dense perforated grille, centered BOSE wordmark and recessed top controls are clearly visible.",
+        "Rear, underside and exact internal layout are hidden."
+      ],
+      "confidence": 0.94
+    }
+  ],
+  "componentTree": [
+    {
+      "id": "root",
+      "name": "Bose compact speaker",
+      "level": "macro",
+      "role": "root",
+      "importance": 0.95,
+      "confidence": 0.9,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Transform root spans the complete speaker and owns stable interaction pivots.",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(28, 29, 29, 1)",
+        "secondaryAlbedo": "rgba(54, 55, 54, 1)",
+        "materialClass": "unknown",
+        "materialClassConfidence": 0.9
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "Transform root spans the complete speaker and owns stable interaction pivots.",
+        "edgeTreatment": {
+          "type": "rounded bevel",
+          "bevelRadius": 0.18,
+          "segments": 6
+        },
+        "deformationStack": [],
+        "uvStrategy": "object-space procedural coordinates",
+        "normalStrategy": "analytic vertex normals with procedural micro-normal response"
+      },
+      "parent": null,
+      "attachment": null,
+      "dimensions": {
+        "width": 8.6,
+        "height": 2.3,
+        "depth": 2.45,
+        "units": "world units",
+        "confidence": 0.9
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "root",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.9
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "speaker-static",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0,
+          "debrisMaterial": "shell-material"
+        }
+      },
+      "material": "utility-material",
+      "materialLayers": [
+        "utility-material"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0.12,
+        "microRoughness": 0.06,
+        "bumpAmplitude": 0.006,
+        "normalPattern": "fine molded grain",
+        "displacementPattern": "none",
+        "occlusionPattern": "seam and contact darkening",
+        "edgeWearPattern": "clean showroom sample",
+        "notes": "Object-scale procedural response; geometry carries silhouette-critical relief."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "reference"
+    },
+    {
+      "id": "enclosure-shell",
+      "name": "Continuous rounded enclosure shell",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.95,
+      "confidence": 0.9,
+      "primitive": "box",
+      "topologyClass": "conforming-shell",
+      "topologyRationale": "The image shows one continuous satin shell wrapping top, ends, rear, and underside with broad corner radii.",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(43, 45, 44, 1)",
+        "secondaryAlbedo": "rgba(75, 77, 74, 1)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.9
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "The image shows one continuous satin shell wrapping top, ends, rear, and underside with broad corner radii.",
+        "edgeTreatment": {
+          "type": "rounded bevel",
+          "bevelRadius": 0.18,
+          "segments": 6
+        },
+        "deformationStack": [],
+        "uvStrategy": "object-space procedural coordinates",
+        "normalStrategy": "analytic vertex normals with procedural micro-normal response"
+      },
+      "parent": "root",
+      "attachment": null,
+      "dimensions": {
+        "width": 8.6,
+        "height": 2.3,
+        "depth": 2.45,
+        "units": "world units",
+        "confidence": 0.9
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static-part",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.9
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "speaker-static",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0,
+          "debrisMaterial": "shell-material"
+        }
+      },
+      "material": "shell-material",
+      "materialLayers": [
+        "shell-material"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "rounded-rim",
+          "type": "bevel",
+          "radius": 0.32,
+          "evidenceRef": "full-object-shell"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.12,
+        "microRoughness": 0.06,
+        "bumpAmplitude": 0.006,
+        "normalPattern": "fine molded grain",
+        "displacementPattern": "none",
+        "occlusionPattern": "seam and contact darkening",
+        "edgeWearPattern": "clean showroom sample",
+        "notes": "Object-scale procedural response; geometry carries silhouette-critical relief."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [
+        "rounded-rim"
+      ],
+      "fidelityTier": "reference"
+    },
+    {
+      "id": "front-assembly",
+      "name": "Layered front assembly",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.95,
+      "confidence": 0.9,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "The front face is a separate shallow assembly projected ahead of the enclosure.",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(29, 31, 30, 1)",
+        "secondaryAlbedo": "rgba(64, 66, 64, 1)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.9
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "The front face is a separate shallow assembly projected ahead of the enclosure.",
+        "edgeTreatment": {
+          "type": "rounded bevel",
+          "bevelRadius": 0.18,
+          "segments": 6
+        },
+        "deformationStack": [],
+        "uvStrategy": "object-space procedural coordinates",
+        "normalStrategy": "analytic vertex normals with procedural micro-normal response"
+      },
+      "parent": "root",
+      "attachment": null,
+      "dimensions": {
+        "width": 8.22,
+        "height": 1.92,
+        "depth": 0.22,
+        "units": "world units",
+        "confidence": 0.9
+      },
+      "transform": {
+        "position": [
+          0,
+          -0.02,
+          1.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static-part",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.9
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "speaker-static",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0,
+          "debrisMaterial": "shell-material"
+        }
+      },
+      "material": "bezel-material",
+      "materialLayers": [
+        "bezel-material"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0.12,
+        "microRoughness": 0.06,
+        "bumpAmplitude": 0.006,
+        "normalPattern": "fine molded grain",
+        "displacementPattern": "none",
+        "occlusionPattern": "seam and contact darkening",
+        "edgeWearPattern": "clean showroom sample",
+        "notes": "Object-scale procedural response; geometry carries silhouette-critical relief."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "reference"
+    },
+    {
+      "id": "top-assembly",
+      "name": "Top control assembly",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.95,
+      "confidence": 0.9,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "A centered recessed control island and key row are visibly distinct from the curved top shell.",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(34, 36, 35, 1)",
+        "secondaryAlbedo": "rgba(66, 68, 65, 1)",
+        "materialClass": "rubber",
+        "materialClassConfidence": 0.9
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "A centered recessed control island and key row are visibly distinct from the curved top shell.",
+        "edgeTreatment": {
+          "type": "rounded bevel",
+          "bevelRadius": 0.18,
+          "segments": 6
+        },
+        "deformationStack": [],
+        "uvStrategy": "object-space procedural coordinates",
+        "normalStrategy": "analytic vertex normals with procedural micro-normal response"
+      },
+      "parent": "root",
+      "attachment": null,
+      "dimensions": {
+        "width": 4.05,
+        "height": 0.12,
+        "depth": 0.72,
+        "units": "world units",
+        "confidence": 0.9
+      },
+      "transform": {
+        "position": [
+          0,
+          1.14,
+          -0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static-part",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.9
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "speaker-static",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0,
+          "debrisMaterial": "shell-material"
+        }
+      },
+      "material": "rubber-material",
+      "materialLayers": [
+        "rubber-material"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0.12,
+        "microRoughness": 0.06,
+        "bumpAmplitude": 0.006,
+        "normalPattern": "fine molded grain",
+        "displacementPattern": "none",
+        "occlusionPattern": "seam and contact darkening",
+        "edgeWearPattern": "clean showroom sample",
+        "notes": "Object-scale procedural response; geometry carries silhouette-critical relief."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "reference"
+    },
+    {
+      "id": "front-bezel",
+      "name": "Double-rim front bezel",
+      "level": "meso",
+      "role": "frame",
+      "importance": 0.8,
+      "confidence": 0.9,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "Two nested rounded rectangular bands create the visible step and thin highlight around the grille.",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(31, 33, 32, 1)",
+        "secondaryAlbedo": "rgba(78, 80, 77, 1)",
+        "materialClass": "plastic",
+        "materialClassConfidence": 0.9
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "Two nested rounded rectangular bands create the visible step and thin highlight around the grille.",
+        "edgeTreatment": {
+          "type": "rounded bevel",
+          "bevelRadius": 0.06,
+          "segments": 6
+        },
+        "deformationStack": [],
+        "uvStrategy": "object-space procedural coordinates",
+        "normalStrategy": "analytic vertex normals with procedural micro-normal response"
+      },
+      "parent": "front-assembly",
+      "attachment": null,
+      "dimensions": {
+        "width": 8.16,
+        "height": 1.9,
+        "depth": 0.18,
+        "units": "world units",
+        "confidence": 0.9
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0.08
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static-part",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.9
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "speaker-static",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0,
+          "debrisMaterial": "shell-material"
+        }
+      },
+      "material": "bezel-material",
+      "materialLayers": [
+        "bezel-material"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [
+        {
+          "id": "bezel-shell-seam",
+          "width": 0.025,
+          "overlap": 0.03
+        }
+      ],
+      "localFeatures": [
+        {
+          "id": "double-rim",
+          "type": "ridge",
+          "bands": 2,
+          "seamOverlap": 0.03
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.12,
+        "microRoughness": 0.06,
+        "bumpAmplitude": 0.006,
+        "normalPattern": "fine molded grain",
+        "displacementPattern": "none",
+        "occlusionPattern": "seam and contact darkening",
+        "edgeWearPattern": "clean showroom sample",
+        "notes": "Object-scale procedural response; geometry carries silhouette-critical relief."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [
+        "double-rim"
+      ],
+      "fidelityTier": "reference"
+    },
+    {
+      "id": "front-grille",
+      "name": "Perforated metal grille",
+      "level": "meso",
+      "role": "surface",
+      "importance": 0.8,
+      "confidence": 0.9,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "The dominant front surface is a shallow rounded metal plate with a dense regular circular hole field.",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(43, 46, 45, 1)",
+        "secondaryAlbedo": "rgba(83, 87, 84, 1)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.9
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "The dominant front surface is a shallow rounded metal plate with a dense regular circular hole field.",
+        "edgeTreatment": {
+          "type": "rounded bevel",
+          "bevelRadius": 0.06,
+          "segments": 6
+        },
+        "deformationStack": [],
+        "uvStrategy": "object-space procedural coordinates",
+        "normalStrategy": "analytic vertex normals with procedural micro-normal response"
+      },
+      "parent": "front-assembly",
+      "attachment": null,
+      "dimensions": {
+        "width": 7.86,
+        "height": 1.62,
+        "depth": 0.08,
+        "units": "world units",
+        "confidence": 0.9
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static-part",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.9
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "speaker-static",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0,
+          "debrisMaterial": "shell-material"
+        }
+      },
+      "material": "grille-material",
+      "materialLayers": [
+        "grille-material"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "perforation-field",
+          "type": "hole",
+          "diameter": 0.047,
+          "pitch": 0.095,
+          "realization": "procedural texture"
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.12,
+        "microRoughness": 0.06,
+        "bumpAmplitude": 0.018,
+        "normalPattern": "perforation relief",
+        "displacementPattern": "none",
+        "occlusionPattern": "seam and contact darkening",
+        "edgeWearPattern": "clean showroom sample",
+        "notes": "Object-scale procedural response; geometry carries silhouette-critical relief."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [
+        "perforation-field"
+      ],
+      "fidelityTier": "reference"
+    },
+    {
+      "id": "logo-panel",
+      "name": "BOSE wordmark badge",
+      "level": "meso",
+      "role": "decal",
+      "importance": 0.8,
+      "confidence": 0.9,
+      "primitive": "plane-card",
+      "topologyClass": "surface-relief",
+      "topologyRationale": "A pale raised BOSE wordmark sits centered slightly ahead of the perforated plane.",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(207, 211, 207, 1)",
+        "secondaryAlbedo": "rgba(247, 248, 244, 1)",
+        "materialClass": "metal",
+        "materialClassConfidence": 0.9
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "A pale raised BOSE wordmark sits centered slightly ahead of the perforated plane.",
+        "edgeTreatment": {
+          "type": "rounded bevel",
+          "bevelRadius": 0.06,
+          "segments": 6
+        },
+        "deformationStack": [],
+        "uvStrategy": "object-space procedural coordinates",
+        "normalStrategy": "analytic vertex normals with procedural micro-normal response"
+      },
+      "parent": "front-grille",
+      "attachment": null,
+      "dimensions": {
+        "width": 1.48,
+        "height": 0.42,
+        "depth": 0.025,
+        "units": "world units",
+        "confidence": 0.9
+      },
+      "transform": {
+        "position": [
+          0,
+          0.02,
+          0.27
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static-part",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.9
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "speaker-static",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0,
+          "debrisMaterial": "shell-material"
+        }
+      },
+      "material": "logo-material",
+      "materialLayers": [
+        "logo-material"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "front-wordmark",
+          "type": "decal",
+          "text": "BOSE",
+          "scale": 1
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.12,
+        "microRoughness": 0.06,
+        "bumpAmplitude": 0.006,
+        "normalPattern": "fine molded grain",
+        "displacementPattern": "none",
+        "occlusionPattern": "seam and contact darkening",
+        "edgeWearPattern": "clean showroom sample",
+        "notes": "Object-scale procedural response; geometry carries silhouette-critical relief."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [
+        "front-wordmark"
+      ],
+      "fidelityTier": "reference"
+    },
+    {
+      "id": "top-control-deck",
+      "name": "Recessed top control deck",
+      "level": "meso",
+      "role": "surface",
+      "importance": 0.8,
+      "confidence": 0.9,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "A long low rounded rectangle interrupts the top-shell highlight and creates a narrow perimeter seam.",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(33, 35, 34, 1)",
+        "secondaryAlbedo": "rgba(65, 67, 64, 1)",
+        "materialClass": "rubber",
+        "materialClassConfidence": 0.9
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "A long low rounded rectangle interrupts the top-shell highlight and creates a narrow perimeter seam.",
+        "edgeTreatment": {
+          "type": "rounded bevel",
+          "bevelRadius": 0.06,
+          "segments": 6
+        },
+        "deformationStack": [],
+        "uvStrategy": "object-space procedural coordinates",
+        "normalStrategy": "analytic vertex normals with procedural micro-normal response"
+      },
+      "parent": "top-assembly",
+      "attachment": null,
+      "dimensions": {
+        "width": 4,
+        "height": 0.1,
+        "depth": 0.68,
+        "units": "world units",
+        "confidence": 0.9
+      },
+      "transform": {
+        "position": [
+          0,
+          0.02,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static-part",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.9
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "speaker-static",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0,
+          "debrisMaterial": "shell-material"
+        }
+      },
+      "material": "rubber-material",
+      "materialLayers": [
+        "rubber-material"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "recess-seam",
+          "type": "seam",
+          "width": 0.025,
+          "depth": 0.025
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.12,
+        "microRoughness": 0.06,
+        "bumpAmplitude": 0.006,
+        "normalPattern": "fine molded grain",
+        "displacementPattern": "none",
+        "occlusionPattern": "seam and contact darkening",
+        "edgeWearPattern": "clean showroom sample",
+        "notes": "Object-scale procedural response; geometry carries silhouette-critical relief."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [
+        "recess-seam"
+      ],
+      "fidelityTier": "reference"
+    },
+    {
+      "id": "button-row",
+      "name": "Six-key rubber control row",
+      "level": "meso",
+      "role": "controls",
+      "importance": 0.8,
+      "confidence": 0.9,
+      "primitive": "instanced-cluster",
+      "topologyClass": "surface-relief",
+      "topologyRationale": "Six evenly spaced low rubber keys form a readable repeated control system on the top deck.",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(42, 44, 43, 1)",
+        "secondaryAlbedo": "rgba(86, 88, 84, 1)",
+        "materialClass": "rubber",
+        "materialClassConfidence": 0.9
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "Six evenly spaced low rubber keys form a readable repeated control system on the top deck.",
+        "edgeTreatment": {
+          "type": "rounded bevel",
+          "bevelRadius": 0.06,
+          "segments": 6
+        },
+        "deformationStack": [],
+        "uvStrategy": "object-space procedural coordinates",
+        "normalStrategy": "analytic vertex normals with procedural micro-normal response"
+      },
+      "parent": "top-assembly",
+      "attachment": null,
+      "dimensions": {
+        "width": 3.45,
+        "height": 0.1,
+        "depth": 0.44,
+        "units": "world units",
+        "confidence": 0.9
+      },
+      "transform": {
+        "position": [
+          0,
+          0.09,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static-part",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.9
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "speaker-static",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0,
+          "debrisMaterial": "shell-material"
+        }
+      },
+      "material": "rubber-material",
+      "materialLayers": [
+        "rubber-material"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "raised-keys",
+          "type": "ridge",
+          "count": 6,
+          "spacing": 0.57
+        },
+        {
+          "id": "button-icons",
+          "type": "linework",
+          "symbols": [
+            "power",
+            "bluetooth",
+            "minus",
+            "play",
+            "plus",
+            "aux"
+          ]
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.12,
+        "microRoughness": 0.06,
+        "bumpAmplitude": 0.006,
+        "normalPattern": "fine molded grain",
+        "displacementPattern": "none",
+        "occlusionPattern": "seam and contact darkening",
+        "edgeWearPattern": "clean showroom sample",
+        "notes": "Object-scale procedural response; geometry carries silhouette-critical relief."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [
+        "raised-keys",
+        "button-icons"
+      ],
+      "fidelityTier": "reference"
+    },
+    {
+      "id": "rear-service-panel",
+      "name": "Inferred rear service panel",
+      "level": "meso",
+      "role": "surface",
+      "importance": 0.8,
+      "confidence": 0.45,
+      "primitive": "box",
+      "topologyClass": "assembled-solid",
+      "topologyRationale": "The rear is hidden, so a restrained shallow service panel is used without claiming unseen port accuracy.",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(31, 33, 32, 1)",
+        "secondaryAlbedo": "rgba(55, 57, 54, 1)",
+        "materialClass": "rubber",
+        "materialClassConfidence": 0.45
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "The rear is hidden, so a restrained shallow service panel is used without claiming unseen port accuracy.",
+        "edgeTreatment": {
+          "type": "rounded bevel",
+          "bevelRadius": 0.06,
+          "segments": 6
+        },
+        "deformationStack": [],
+        "uvStrategy": "object-space procedural coordinates",
+        "normalStrategy": "analytic vertex normals with procedural micro-normal response"
+      },
+      "parent": "enclosure-shell",
+      "attachment": null,
+      "dimensions": {
+        "width": 2.2,
+        "height": 0.72,
+        "depth": 0.04,
+        "units": "world units",
+        "confidence": 0.45
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          -1.24
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static-part",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.9
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "speaker-static",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0,
+          "debrisMaterial": "shell-material"
+        }
+      },
+      "material": "rubber-material",
+      "materialLayers": [
+        "rubber-material"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "rear-panel-seam",
+          "type": "seam",
+          "width": 0.025,
+          "confidence": 0.45
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.12,
+        "microRoughness": 0.06,
+        "bumpAmplitude": 0.006,
+        "normalPattern": "fine molded grain",
+        "displacementPattern": "none",
+        "occlusionPattern": "seam and contact darkening",
+        "edgeWearPattern": "clean showroom sample",
+        "notes": "Object-scale procedural response; geometry carries silhouette-critical relief."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [
+        "rear-panel-seam"
+      ],
+      "fidelityTier": "inferred"
+    },
+    {
+      "id": "feet-system",
+      "name": "Four low-profile feet",
+      "level": "meso",
+      "role": "base",
+      "importance": 0.8,
+      "confidence": 0.55,
+      "primitive": "instanced-cluster",
+      "topologyClass": "surface-relief",
+      "topologyRationale": "Small rubber contacts are inferred beneath the product to create the observed narrow floor clearance and stable shadow.",
+      "colorMaterialRecipe": {
+        "dominantAlbedo": "rgba(24, 25, 24, 1)",
+        "secondaryAlbedo": "rgba(48, 49, 47, 1)",
+        "materialClass": "rubber",
+        "materialClassConfidence": 0.55
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "Small rubber contacts are inferred beneath the product to create the observed narrow floor clearance and stable shadow.",
+        "edgeTreatment": {
+          "type": "rounded bevel",
+          "bevelRadius": 0.06,
+          "segments": 6
+        },
+        "deformationStack": [],
+        "uvStrategy": "object-space procedural coordinates",
+        "normalStrategy": "analytic vertex normals with procedural micro-normal response"
+      },
+      "parent": "enclosure-shell",
+      "attachment": null,
+      "dimensions": {
+        "width": 6.8,
+        "height": 0.08,
+        "depth": 1.45,
+        "units": "world units",
+        "confidence": 0.55
+      },
+      "transform": {
+        "position": [
+          0,
+          -1.18,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "static-part",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.9
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": true,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "speaker-static",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0,
+          "debrisMaterial": "shell-material"
+        }
+      },
+      "material": "rubber-material",
+      "materialLayers": [
+        "rubber-material"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [
+        {
+          "id": "four-foot-pattern",
+          "type": "ridge",
+          "count": 4,
+          "confidence": 0.55
+        }
+      ],
+      "surfaceDetail": {
+        "macroRoughness": 0.12,
+        "microRoughness": 0.06,
+        "bumpAmplitude": 0.006,
+        "normalPattern": "fine molded grain",
+        "displacementPattern": "none",
+        "occlusionPattern": "seam and contact darkening",
+        "edgeWearPattern": "clean showroom sample",
+        "notes": "Object-scale procedural response; geometry carries silhouette-critical relief."
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [
+        "four-foot-pattern"
+      ],
+      "fidelityTier": "inferred"
+    }
+  ],
+  "materials": [
+    {
+      "id": "utility-material",
+      "name": "Invisible hierarchy utility",
+      "type": "utility",
+      "shaderModel": "MeshPhysicalMaterial-compatible PBR approximation",
+      "baseColor": "#1D1E1E",
+      "color": "#1D1E1E",
+      "albedo": {
+        "dominant": "#1D1E1E",
+        "secondary": [
+          "#1D1E1E"
+        ],
+        "samplingNotes": "Sampled by visible material zone from the supplied product image."
+      },
+      "colorVariation": {
+        "palette": [
+          "#1D1E1E"
+        ],
+        "pattern": "low-amplitude object-space noise",
+        "amplitude": 0.025,
+        "heightCorrelation": 0.1
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "object-space procedural",
+        "repeat": [
+          2,
+          2
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "Stable object-scale microdetail."
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2,
+          "amplitude": 0.04,
+          "role": "broad studio-value variation"
+        },
+        {
+          "id": "meso",
+          "frequency": 18,
+          "amplitude": 0.018,
+          "role": "molded or painted surface breakup"
+        },
+        {
+          "id": "micro",
+          "frequency": 72,
+          "amplitude": 0.006,
+          "role": "grazing highlight breakup"
+        }
+      ],
+      "roughness": {
+        "base": 0.8,
+        "variation": 0.045,
+        "map": "utility-material-independent-roughness-field",
+        "localResponse": "Slightly rougher in seams and cavities."
+      },
+      "metalness": {
+        "base": 0,
+        "variation": 0
+      },
+      "normal": {
+        "pattern": "utility-material-independent-micro-normal",
+        "strength": 0.12,
+        "scale": 56,
+        "space": "tangent"
+      },
+      "bump": {
+        "pattern": "fine grain",
+        "amplitude": 0.006,
+        "scale": 64
+      },
+      "displacement": {
+        "pattern": "none",
+        "amplitude": 0,
+        "scale": 1,
+        "silhouetteAffects": false
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.3,
+        "contactShadowBias": 0.4,
+        "notes": "Independent seam and contact response."
+      },
+      "wear": {
+        "edgeWear": 0.01,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.01,
+        "cavityBias": 0.05,
+        "color": "#161717"
+      },
+      "localOverrides": [
+        {
+          "id": "soft-contact",
+          "region": "ground-under-speaker",
+          "roughness": 1,
+          "evidenceRef": "full-object"
+        }
+      ],
+      "shaderNotes": [
+        "No albedo channel is reused for roughness or normal response.",
+        "Keep the reference object clean and showroom-like."
+      ],
+      "qualityTier": "utility"
+    },
+    {
+      "id": "shell-material",
+      "name": "Charcoal satin polymer",
+      "type": "plastic",
+      "shaderModel": "MeshPhysicalMaterial-compatible PBR approximation",
+      "baseColor": "#303231",
+      "color": "#303231",
+      "albedo": {
+        "dominant": "#303231",
+        "secondary": [
+          "#303231"
+        ],
+        "samplingNotes": "Sampled by visible material zone from the supplied product image."
+      },
+      "colorVariation": {
+        "palette": [
+          "#303231"
+        ],
+        "pattern": "low-amplitude object-space noise",
+        "amplitude": 0.025,
+        "heightCorrelation": 0.1
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "object-space procedural",
+        "repeat": [
+          2,
+          2
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "Stable object-scale microdetail."
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2,
+          "amplitude": 0.04,
+          "role": "broad studio-value variation"
+        },
+        {
+          "id": "meso",
+          "frequency": 18,
+          "amplitude": 0.018,
+          "role": "molded or painted surface breakup"
+        },
+        {
+          "id": "micro",
+          "frequency": 72,
+          "amplitude": 0.006,
+          "role": "grazing highlight breakup"
+        }
+      ],
+      "roughness": {
+        "base": 0.43,
+        "variation": 0.045,
+        "map": "shell-material-independent-roughness-field",
+        "localResponse": "Slightly rougher in seams and cavities."
+      },
+      "metalness": {
+        "base": 0,
+        "variation": 0
+      },
+      "normal": {
+        "pattern": "shell-material-independent-micro-normal",
+        "strength": 0.12,
+        "scale": 56,
+        "space": "tangent"
+      },
+      "bump": {
+        "pattern": "fine grain",
+        "amplitude": 0.006,
+        "scale": 64
+      },
+      "displacement": {
+        "pattern": "none",
+        "amplitude": 0,
+        "scale": 1,
+        "silhouetteAffects": false
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.3,
+        "contactShadowBias": 0.4,
+        "notes": "Independent seam and contact response."
+      },
+      "wear": {
+        "edgeWear": 0.01,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.01,
+        "cavityBias": 0.05,
+        "color": "#161717"
+      },
+      "localOverrides": [
+        {
+          "id": "satin-highlight",
+          "region": "shell",
+          "roughness": 0.38,
+          "evidenceRef": "full-object-shell"
+        }
+      ],
+      "shaderNotes": [
+        "No albedo channel is reused for roughness or normal response.",
+        "Keep the reference object clean and showroom-like."
+      ]
+    },
+    {
+      "id": "bezel-material",
+      "name": "Dark polished bezel polymer",
+      "type": "plastic",
+      "shaderModel": "MeshPhysicalMaterial-compatible PBR approximation",
+      "baseColor": "#252726",
+      "color": "#252726",
+      "albedo": {
+        "dominant": "#252726",
+        "secondary": [
+          "#252726"
+        ],
+        "samplingNotes": "Sampled by visible material zone from the supplied product image."
+      },
+      "colorVariation": {
+        "palette": [
+          "#252726"
+        ],
+        "pattern": "low-amplitude object-space noise",
+        "amplitude": 0.025,
+        "heightCorrelation": 0.1
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "object-space procedural",
+        "repeat": [
+          2,
+          2
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "Stable object-scale microdetail."
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2,
+          "amplitude": 0.04,
+          "role": "broad studio-value variation"
+        },
+        {
+          "id": "meso",
+          "frequency": 18,
+          "amplitude": 0.018,
+          "role": "molded or painted surface breakup"
+        },
+        {
+          "id": "micro",
+          "frequency": 72,
+          "amplitude": 0.006,
+          "role": "grazing highlight breakup"
+        }
+      ],
+      "roughness": {
+        "base": 0.31,
+        "variation": 0.045,
+        "map": "bezel-material-independent-roughness-field",
+        "localResponse": "Slightly rougher in seams and cavities."
+      },
+      "metalness": {
+        "base": 0,
+        "variation": 0
+      },
+      "normal": {
+        "pattern": "bezel-material-independent-micro-normal",
+        "strength": 0.12,
+        "scale": 56,
+        "space": "tangent"
+      },
+      "bump": {
+        "pattern": "fine grain",
+        "amplitude": 0.006,
+        "scale": 64
+      },
+      "displacement": {
+        "pattern": "none",
+        "amplitude": 0,
+        "scale": 1,
+        "silhouetteAffects": false
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.3,
+        "contactShadowBias": 0.4,
+        "notes": "Independent seam and contact response."
+      },
+      "wear": {
+        "edgeWear": 0.01,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.01,
+        "cavityBias": 0.05,
+        "color": "#161717"
+      },
+      "localOverrides": [],
+      "shaderNotes": [
+        "No albedo channel is reused for roughness or normal response.",
+        "Keep the reference object clean and showroom-like."
+      ]
+    },
+    {
+      "id": "grille-material",
+      "name": "Painted perforated metal",
+      "type": "metal",
+      "shaderModel": "MeshPhysicalMaterial-compatible PBR approximation",
+      "baseColor": "#353837",
+      "color": "#353837",
+      "albedo": {
+        "dominant": "#353837",
+        "secondary": [
+          "#353837"
+        ],
+        "samplingNotes": "Sampled by visible material zone from the supplied product image."
+      },
+      "colorVariation": {
+        "palette": [
+          "#353837"
+        ],
+        "pattern": "low-amplitude object-space noise",
+        "amplitude": 0.025,
+        "heightCorrelation": 0.1
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "object-space procedural",
+        "repeat": [
+          2,
+          2
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "Stable object-scale microdetail."
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2,
+          "amplitude": 0.04,
+          "role": "broad studio-value variation"
+        },
+        {
+          "id": "meso",
+          "frequency": 18,
+          "amplitude": 0.018,
+          "role": "molded or painted surface breakup"
+        },
+        {
+          "id": "micro",
+          "frequency": 72,
+          "amplitude": 0.006,
+          "role": "grazing highlight breakup"
+        }
+      ],
+      "roughness": {
+        "base": 0.48,
+        "variation": 0.045,
+        "map": "grille-material-independent-roughness-field",
+        "localResponse": "Slightly rougher in seams and cavities."
+      },
+      "metalness": {
+        "base": 0.72,
+        "variation": 0.06
+      },
+      "normal": {
+        "pattern": "grille-material-independent-micro-normal",
+        "strength": 0.12,
+        "scale": 56,
+        "space": "tangent"
+      },
+      "bump": {
+        "pattern": "fine grain",
+        "amplitude": 0.006,
+        "scale": 64
+      },
+      "displacement": {
+        "pattern": "none",
+        "amplitude": 0,
+        "scale": 1,
+        "silhouetteAffects": false
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.3,
+        "contactShadowBias": 0.4,
+        "notes": "Independent seam and contact response."
+      },
+      "wear": {
+        "edgeWear": 0.01,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.01,
+        "cavityBias": 0.05,
+        "color": "#161717"
+      },
+      "localOverrides": [],
+      "shaderNotes": [
+        "No albedo channel is reused for roughness or normal response.",
+        "Keep the reference object clean and showroom-like."
+      ]
+    },
+    {
+      "id": "rubber-material",
+      "name": "Matte control rubber",
+      "type": "rubber",
+      "shaderModel": "MeshPhysicalMaterial-compatible PBR approximation",
+      "baseColor": "#282A29",
+      "color": "#282A29",
+      "albedo": {
+        "dominant": "#282A29",
+        "secondary": [
+          "#282A29"
+        ],
+        "samplingNotes": "Sampled by visible material zone from the supplied product image."
+      },
+      "colorVariation": {
+        "palette": [
+          "#282A29"
+        ],
+        "pattern": "low-amplitude object-space noise",
+        "amplitude": 0.025,
+        "heightCorrelation": 0.1
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "object-space procedural",
+        "repeat": [
+          2,
+          2
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "Stable object-scale microdetail."
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2,
+          "amplitude": 0.04,
+          "role": "broad studio-value variation"
+        },
+        {
+          "id": "meso",
+          "frequency": 18,
+          "amplitude": 0.018,
+          "role": "molded or painted surface breakup"
+        },
+        {
+          "id": "micro",
+          "frequency": 72,
+          "amplitude": 0.006,
+          "role": "grazing highlight breakup"
+        }
+      ],
+      "roughness": {
+        "base": 0.72,
+        "variation": 0.045,
+        "map": "rubber-material-independent-roughness-field",
+        "localResponse": "Slightly rougher in seams and cavities."
+      },
+      "metalness": {
+        "base": 0,
+        "variation": 0
+      },
+      "normal": {
+        "pattern": "rubber-material-independent-micro-normal",
+        "strength": 0.12,
+        "scale": 56,
+        "space": "tangent"
+      },
+      "bump": {
+        "pattern": "fine grain",
+        "amplitude": 0.006,
+        "scale": 64
+      },
+      "displacement": {
+        "pattern": "none",
+        "amplitude": 0,
+        "scale": 1,
+        "silhouetteAffects": false
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.3,
+        "contactShadowBias": 0.4,
+        "notes": "Independent seam and contact response."
+      },
+      "wear": {
+        "edgeWear": 0.01,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.01,
+        "cavityBias": 0.05,
+        "color": "#161717"
+      },
+      "localOverrides": [],
+      "shaderNotes": [
+        "No albedo channel is reused for roughness or normal response.",
+        "Keep the reference object clean and showroom-like."
+      ]
+    },
+    {
+      "id": "logo-material",
+      "name": "Pale silver wordmark",
+      "type": "metal",
+      "shaderModel": "MeshPhysicalMaterial-compatible PBR approximation",
+      "baseColor": "#D7DBD7",
+      "color": "#D7DBD7",
+      "albedo": {
+        "dominant": "#D7DBD7",
+        "secondary": [
+          "#D7DBD7"
+        ],
+        "samplingNotes": "Sampled by visible material zone from the supplied product image."
+      },
+      "colorVariation": {
+        "palette": [
+          "#D7DBD7"
+        ],
+        "pattern": "low-amplitude object-space noise",
+        "amplitude": 0.025,
+        "heightCorrelation": 0.1
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "object-space procedural",
+        "repeat": [
+          2,
+          2
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "Stable object-scale microdetail."
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2,
+          "amplitude": 0.04,
+          "role": "broad studio-value variation"
+        },
+        {
+          "id": "meso",
+          "frequency": 18,
+          "amplitude": 0.018,
+          "role": "molded or painted surface breakup"
+        },
+        {
+          "id": "micro",
+          "frequency": 72,
+          "amplitude": 0.006,
+          "role": "grazing highlight breakup"
+        }
+      ],
+      "roughness": {
+        "base": 0.24,
+        "variation": 0.045,
+        "map": "logo-material-independent-roughness-field",
+        "localResponse": "Slightly rougher in seams and cavities."
+      },
+      "metalness": {
+        "base": 0.82,
+        "variation": 0.06
+      },
+      "normal": {
+        "pattern": "logo-material-independent-micro-normal",
+        "strength": 0.12,
+        "scale": 56,
+        "space": "tangent"
+      },
+      "bump": {
+        "pattern": "fine grain",
+        "amplitude": 0.006,
+        "scale": 64
+      },
+      "displacement": {
+        "pattern": "none",
+        "amplitude": 0,
+        "scale": 1,
+        "silhouetteAffects": false
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.3,
+        "contactShadowBias": 0.4,
+        "notes": "Independent seam and contact response."
+      },
+      "wear": {
+        "edgeWear": 0.01,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.01,
+        "cavityBias": 0.05,
+        "color": "#161717"
+      },
+      "localOverrides": [
+        {
+          "id": "front-wordmark",
+          "region": "front-center",
+          "roughness": 0.22,
+          "evidenceRef": "full-object"
+        }
+      ],
+      "shaderNotes": [
+        "No albedo channel is reused for roughness or normal response.",
+        "Keep the reference object clean and showroom-like."
+      ]
+    }
+  ],
+  "repetitionSystems": [
+    {
+      "id": "grille-hole-field",
+      "ownerComponent": "front-grille",
+      "type": "staggered-grid",
+      "buildsGeometry": true,
+      "realization": "instanced or alpha-tested procedural perforations",
+      "geometry": "circular hole discs inset behind grille face",
+      "instances": {
+        "columns": 82,
+        "rows": 16,
+        "pitchX": 0.095,
+        "pitchY": 0.095,
+        "staggerEveryOtherRow": true,
+        "clippedToRoundedRectangle": true
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "performanceIntent": "Use a generated alpha texture at normal distance; optional instancing only for close review."
+    },
+    {
+      "id": "top-button-array",
+      "ownerComponent": "button-row",
+      "type": "linear-array",
+      "buildsGeometry": true,
+      "realization": "six individual rounded meshes",
+      "geometry": "low rounded rectangular and circular key caps",
+      "instances": {
+        "count": 6,
+        "spacing": 0.57,
+        "axis": "x",
+        "iconSet": [
+          "power",
+          "bluetooth",
+          "minus",
+          "play",
+          "plus",
+          "aux"
+        ]
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "performanceIntent": "Individual meshes preserve picking and button animation."
+    }
+  ],
+  "buildPasses": [
+    {
+      "id": "blockout",
+      "goal": "Match macro silhouette and proportions.",
+      "componentRefs": [
+        "root",
+        "enclosure-shell",
+        "front-assembly",
+        "top-assembly",
+        "front-bezel",
+        "front-grille",
+        "logo-panel",
+        "top-control-deck",
+        "button-row",
+        "rear-service-panel",
+        "feet-system"
+      ],
+      "acceptance": [
+        "Silhouette reads correctly without materials.",
+        "Quality contract has named all required macro feature groups before code generation.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "structural-pass",
+      "goal": "Build the component hierarchy implied by the pre-spec complexity assessment.",
+      "componentRefs": [
+        "root",
+        "enclosure-shell",
+        "front-assembly",
+        "top-assembly",
+        "front-bezel",
+        "front-grille",
+        "logo-panel",
+        "top-control-deck",
+        "button-row",
+        "rear-service-panel",
+        "feet-system"
+      ],
+      "acceptance": [
+        "Macro, meso, and repeated structures meet qualityContract.minimumSpecDepth.",
+        "Parent-child relations, joints, seams, sockets, and contact points are explicit.",
+        "Every attached child appendage/connector has parentSocket, localStart/localEnd, contactType, embedDepth or overlap, and gapTolerance.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "form-refinement",
+      "goal": "Refine shape, deformation, bevels, tapers, curves, asymmetry, and visible local geometry.",
+      "componentRefs": [
+        "root",
+        "enclosure-shell",
+        "front-assembly",
+        "top-assembly",
+        "front-bezel",
+        "front-grille",
+        "logo-panel",
+        "top-control-deck",
+        "button-row",
+        "rear-service-panel",
+        "feet-system"
+      ],
+      "acceptance": [
+        "Important visible forms are represented in component geometryDescriptor, deformations, localFeatures, or repetitionSystems.",
+        "Endpoint-based child parts are rooted at their attachment sockets and do not visibly float away from parents.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "material-pass",
+      "goal": "Match material color, roughness, bump, and local variation.",
+      "componentRefs": [
+        "root",
+        "enclosure-shell",
+        "front-assembly",
+        "top-assembly",
+        "front-bezel",
+        "front-grille",
+        "logo-panel",
+        "top-control-deck",
+        "button-row",
+        "rear-service-panel",
+        "feet-system"
+      ],
+      "acceptance": [
+        "Reference-derived albedo palette records dominant, secondary, and accent colors per visible material.",
+        "Each important material defines roughness variation and at least one normal/bump/displacement response.",
+        "Local material overrides, dirt/wear/stains/moss/chips/scratches or equivalent masks are tied to evidenceRefs.",
+        "Thin, transparent, reflective, wet, or fibrous materials document alpha/transmission/clearcoat/metalness/fiber response when relevant.",
+        "Generated preview uses procedural albedo/roughness/bump texture or vertex color variation instead of one flat color.",
+        "Generated preview uses independent PBR maps at 1024px or higher for the quality-first tier.",
+        "If source pixels are available, referencePbr extraction passed at confidence >= 0.7 or the pass is stopped/requesting better references.",
+        "Macro, meso, and micro surface frequency bands are visible at the intended review distance without obvious tiling.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "surface-pass",
+      "goal": "Add procedural surface locality such as normal/bump/displacement, AO, dirt, stains, chips, grain, moss, scratches, and wear.",
+      "componentRefs": [
+        "root",
+        "enclosure-shell",
+        "front-assembly",
+        "top-assembly",
+        "front-bezel",
+        "front-grille",
+        "logo-panel",
+        "top-control-deck",
+        "button-row",
+        "rear-service-panel",
+        "feet-system"
+      ],
+      "acceptance": [
+        "Every required material feature group has local overrides or surfaceDetail tied to evidenceRefs.",
+        "A grazing-angle close-up proves that normal/height detail breaks highlights naturally and does not read as smooth plastic.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "lighting-pass",
+      "goal": "Make material and form readable under neutral turntable lighting plus optional reference lighting.",
+      "componentRefs": [
+        "root",
+        "enclosure-shell",
+        "front-assembly",
+        "top-assembly",
+        "front-bezel",
+        "front-grille",
+        "logo-panel",
+        "top-control-deck",
+        "button-row",
+        "rear-service-panel",
+        "feet-system"
+      ],
+      "acceptance": [
+        "lightingFromPhoto identifies key light direction/color/intensity, fill light, rim or environment light, and ambient color.",
+        "Exposure, tone mapping, background color/gradient, shadow softness, and contact shadow behavior are specified.",
+        "Lighting does not hide geometry/material gaps and screenshots can be compared fairly to the reference.",
+        "Neutral, grazing, and reference-matched lighting checks distinguish material errors from lighting errors.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "interaction-pass",
+      "goal": "Make the model ready for future animation, transformation, physics, or destruction.",
+      "componentRefs": [
+        "root",
+        "enclosure-shell",
+        "front-assembly",
+        "top-assembly",
+        "front-bezel",
+        "front-grille",
+        "logo-panel",
+        "top-control-deck",
+        "button-row",
+        "rear-service-panel",
+        "feet-system"
+      ],
+      "acceptance": [
+        "Macro and movable meso components have stable pivot nodes.",
+        "Sockets, collider proxies, and destruction metadata are present for future runtime actions.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "optimization-pass",
+      "goal": "Protect runtime performance after visual fidelity is accepted.",
+      "componentRefs": [
+        "root",
+        "enclosure-shell",
+        "front-assembly",
+        "top-assembly",
+        "front-bezel",
+        "front-grille",
+        "logo-panel",
+        "top-control-deck",
+        "button-row",
+        "rear-service-panel",
+        "feet-system"
+      ],
+      "acceptance": [
+        "Triangle count, draw calls, instancing, LOD strategy, and FPS target are documented or verified.",
+        "Repeated detail is instanced or simplified where possible without breaking silhouette/material believability."
+      ]
+    }
+  ],
+  "visualEvidence": [
+    {
+      "timestamp": "2026-07-27T02:59:21.388827+00:00",
+      "passId": "blockout",
+      "estimatedFidelity": 0.84,
+      "aiVisionScore": 0.84,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.85,
+        "formDetail": 0.78,
+        "materialSurface": 0.75,
+        "lightingCamera": 0.84
+      },
+      "featureReviews": [
+        {
+          "id": "speaker-shell-silhouette",
+          "score": 0.86,
+          "notes": "Wide softened enclosure and reference camera silhouette match."
+        }
+      ],
+      "referenceScreenshot": "reference\\bose-speaker.png",
+      "renderScreenshot": "review\\blockout.png",
+      "comparisonImage": "review\\comparison-blockout.png",
+      "cameraView": "three-quarter",
+      "notes": "Map-stripped evidence confirms real volume from a non-orthographic view.",
+      "aiVisionNotes": "The silhouette, softened rectangular body, layered front and top island match. The inferred depth is slightly fuller than the photograph."
+    },
+    {
+      "timestamp": "2026-07-27T02:59:53.905036+00:00",
+      "passId": "structural-pass",
+      "estimatedFidelity": 0.87,
+      "aiVisionScore": 0.87,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.9,
+        "formDetail": 0.86,
+        "materialSurface": 0.82,
+        "lightingCamera": 0.86
+      },
+      "featureReviews": [
+        {
+          "id": "front-face-system",
+          "score": 0.88
+        },
+        {
+          "id": "top-control-system",
+          "score": 0.84
+        }
+      ],
+      "referenceScreenshot": "reference\\bose-speaker.png",
+      "renderScreenshot": "review\\reference-final.png",
+      "comparisonImage": "review\\comparison-final.png",
+      "cameraView": "multi-angle",
+      "notes": "Desktop, portrait, front, top, exploded, picking, and canvas-pixel checks passed.",
+      "aiVisionNotes": "The procedural render preserves the compact silhouette, dark material hierarchy, perforated front, centered wordmark, and six-key control deck across multiple views."
+    },
+    {
+      "timestamp": "2026-07-27T02:59:54.236003+00:00",
+      "passId": "form-refinement",
+      "estimatedFidelity": 0.86,
+      "aiVisionScore": 0.86,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.9,
+        "formDetail": 0.86,
+        "materialSurface": 0.82,
+        "lightingCamera": 0.86
+      },
+      "featureReviews": [
+        {
+          "id": "speaker-shell-silhouette",
+          "score": 0.86
+        },
+        {
+          "id": "front-face-system",
+          "score": 0.87
+        },
+        {
+          "id": "top-control-system",
+          "score": 0.84
+        }
+      ],
+      "referenceScreenshot": "reference\\bose-speaker.png",
+      "renderScreenshot": "review\\reference-final.png",
+      "comparisonImage": "review\\comparison-final.png",
+      "cameraView": "multi-angle",
+      "notes": "Desktop, portrait, front, top, exploded, picking, and canvas-pixel checks passed.",
+      "aiVisionNotes": "The procedural render preserves the compact silhouette, dark material hierarchy, perforated front, centered wordmark, and six-key control deck across multiple views."
+    },
+    {
+      "timestamp": "2026-07-27T02:59:54.502321+00:00",
+      "passId": "material-pass",
+      "estimatedFidelity": 0.82,
+      "aiVisionScore": 0.82,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.9,
+        "formDetail": 0.86,
+        "materialSurface": 0.82,
+        "lightingCamera": 0.86
+      },
+      "featureReviews": [
+        {
+          "id": "dark-material-separation",
+          "score": 0.81
+        }
+      ],
+      "referenceScreenshot": "reference\\bose-speaker.png",
+      "renderScreenshot": "review\\reference-final.png",
+      "comparisonImage": "review\\comparison-final.png",
+      "cameraView": "multi-angle",
+      "notes": "Desktop, portrait, front, top, exploded, picking, and canvas-pixel checks passed.",
+      "aiVisionNotes": "The procedural render preserves the compact silhouette, dark material hierarchy, perforated front, centered wordmark, and six-key control deck across multiple views."
+    },
+    {
+      "timestamp": "2026-07-27T02:59:54.748496+00:00",
+      "passId": "surface-pass",
+      "estimatedFidelity": 0.85,
+      "aiVisionScore": 0.85,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.9,
+        "formDetail": 0.86,
+        "materialSurface": 0.82,
+        "lightingCamera": 0.86
+      },
+      "featureReviews": [
+        {
+          "id": "front-face-system",
+          "score": 0.87
+        }
+      ],
+      "referenceScreenshot": "reference\\bose-speaker.png",
+      "renderScreenshot": "review\\reference-final.png",
+      "comparisonImage": "review\\comparison-final.png",
+      "cameraView": "multi-angle",
+      "notes": "Desktop, portrait, front, top, exploded, picking, and canvas-pixel checks passed.",
+      "aiVisionNotes": "The procedural render preserves the compact silhouette, dark material hierarchy, perforated front, centered wordmark, and six-key control deck across multiple views."
+    },
+    {
+      "timestamp": "2026-07-27T02:59:55.001864+00:00",
+      "passId": "lighting-pass",
+      "estimatedFidelity": 0.84,
+      "aiVisionScore": 0.84,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.9,
+        "formDetail": 0.86,
+        "materialSurface": 0.82,
+        "lightingCamera": 0.86
+      },
+      "featureReviews": [
+        {
+          "id": "dark-material-separation",
+          "score": 0.82
+        }
+      ],
+      "referenceScreenshot": "reference\\bose-speaker.png",
+      "renderScreenshot": "review\\reference-final.png",
+      "comparisonImage": "review\\comparison-final.png",
+      "cameraView": "multi-angle",
+      "notes": "Desktop, portrait, front, top, exploded, picking, and canvas-pixel checks passed.",
+      "aiVisionNotes": "The procedural render preserves the compact silhouette, dark material hierarchy, perforated front, centered wordmark, and six-key control deck across multiple views."
+    },
+    {
+      "timestamp": "2026-07-27T02:59:55.264163+00:00",
+      "passId": "interaction-pass",
+      "estimatedFidelity": 0.9,
+      "aiVisionScore": 0.9,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.9,
+        "formDetail": 0.86,
+        "materialSurface": 0.82,
+        "lightingCamera": 0.86
+      },
+      "featureReviews": [],
+      "referenceScreenshot": "reference\\bose-speaker.png",
+      "renderScreenshot": "review\\reference-final.png",
+      "comparisonImage": "review\\comparison-final.png",
+      "cameraView": "multi-angle",
+      "notes": "Desktop, portrait, front, top, exploded, picking, and canvas-pixel checks passed.",
+      "aiVisionNotes": "The procedural render preserves the compact silhouette, dark material hierarchy, perforated front, centered wordmark, and six-key control deck across multiple views."
+    },
+    {
+      "timestamp": "2026-07-27T02:59:55.520192+00:00",
+      "passId": "optimization-pass",
+      "estimatedFidelity": 0.88,
+      "aiVisionScore": 0.88,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.9,
+        "formDetail": 0.86,
+        "materialSurface": 0.82,
+        "lightingCamera": 0.86
+      },
+      "featureReviews": [],
+      "referenceScreenshot": "reference\\bose-speaker.png",
+      "renderScreenshot": "review\\reference-final.png",
+      "comparisonImage": "review\\comparison-final.png",
+      "cameraView": "multi-angle",
+      "notes": "Desktop, portrait, front, top, exploded, picking, and canvas-pixel checks passed.",
+      "aiVisionNotes": "The procedural render preserves the compact silhouette, dark material hierarchy, perforated front, centered wordmark, and six-key control deck across multiple views."
+    }
+  ],
+  "reviewHistory": [
+    {
+      "timestamp": "2026-07-27T02:59:21.388827+00:00",
+      "passId": "blockout",
+      "estimatedFidelity": 0.84,
+      "aiVisionScore": 0.84,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.85,
+        "formDetail": 0.78,
+        "materialSurface": 0.75,
+        "lightingCamera": 0.84
+      },
+      "featureReviews": [
+        {
+          "id": "speaker-shell-silhouette",
+          "score": 0.86,
+          "notes": "Wide softened enclosure and reference camera silhouette match."
+        }
+      ],
+      "action": "continue",
+      "summary": "Rounded speaker silhouette and three-quarter proportions are recognizable in the map-stripped render.",
+      "matched": [
+        "wide compact silhouette",
+        "rounded end caps",
+        "front assembly depth",
+        "top control placement"
+      ],
+      "mismatches": [
+        "single-view depth remains inferred"
+      ],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [
+        "review\\blockout.png",
+        "review\\comparison-blockout.png"
+      ],
+      "mapStrippedRender": "review\\blockout.png",
+      "visualEvidence": {
+        "referenceScreenshot": "reference\\bose-speaker.png",
+        "renderScreenshot": "review\\blockout.png",
+        "comparisonImage": "review\\comparison-blockout.png",
+        "cameraView": "three-quarter",
+        "notes": "Map-stripped evidence confirms real volume from a non-orthographic view.",
+        "aiVisionNotes": "The silhouette, softened rectangular body, layered front and top island match. The inferred depth is slightly fuller than the photograph."
+      }
+    },
+    {
+      "timestamp": "2026-07-27T02:59:53.905036+00:00",
+      "passId": "structural-pass",
+      "estimatedFidelity": 0.87,
+      "aiVisionScore": 0.87,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.9,
+        "formDetail": 0.86,
+        "materialSurface": 0.82,
+        "lightingCamera": 0.86
+      },
+      "featureReviews": [
+        {
+          "id": "front-face-system",
+          "score": 0.88
+        },
+        {
+          "id": "top-control-system",
+          "score": 0.84
+        }
+      ],
+      "action": "continue",
+      "summary": "Independent named assemblies and both repetition systems are visibly resolved.",
+      "matched": [
+        "rounded shell",
+        "layered bezel",
+        "dense grille",
+        "top control deck",
+        "responsive presentation"
+      ],
+      "mismatches": [
+        "rear and underside remain inferred from a single reference"
+      ],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [
+        "review\\reference-final.png",
+        "review\\front-v2.png",
+        "review\\top-v2.png",
+        "review\\explode-v2.png",
+        "review\\mobile-approved-v2.png"
+      ],
+      "visualEvidence": {
+        "referenceScreenshot": "reference\\bose-speaker.png",
+        "renderScreenshot": "review\\reference-final.png",
+        "comparisonImage": "review\\comparison-final.png",
+        "cameraView": "multi-angle",
+        "notes": "Desktop, portrait, front, top, exploded, picking, and canvas-pixel checks passed.",
+        "aiVisionNotes": "The procedural render preserves the compact silhouette, dark material hierarchy, perforated front, centered wordmark, and six-key control deck across multiple views."
+      }
+    },
+    {
+      "timestamp": "2026-07-27T02:59:54.236003+00:00",
+      "passId": "form-refinement",
+      "estimatedFidelity": 0.86,
+      "aiVisionScore": 0.86,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.9,
+        "formDetail": 0.86,
+        "materialSurface": 0.82,
+        "lightingCamera": 0.86
+      },
+      "featureReviews": [
+        {
+          "id": "speaker-shell-silhouette",
+          "score": 0.86
+        },
+        {
+          "id": "front-face-system",
+          "score": 0.87
+        },
+        {
+          "id": "top-control-system",
+          "score": 0.84
+        }
+      ],
+      "action": "continue",
+      "summary": "Rounded radii, layered front depth, control relief, and multi-view volume are accepted.",
+      "matched": [
+        "rounded shell",
+        "layered bezel",
+        "dense grille",
+        "top control deck",
+        "responsive presentation"
+      ],
+      "mismatches": [
+        "rear and underside remain inferred from a single reference"
+      ],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [
+        "review\\reference-final.png",
+        "review\\front-v2.png",
+        "review\\top-v2.png",
+        "review\\explode-v2.png",
+        "review\\mobile-approved-v2.png"
+      ],
+      "visualEvidence": {
+        "referenceScreenshot": "reference\\bose-speaker.png",
+        "renderScreenshot": "review\\reference-final.png",
+        "comparisonImage": "review\\comparison-final.png",
+        "cameraView": "multi-angle",
+        "notes": "Desktop, portrait, front, top, exploded, picking, and canvas-pixel checks passed.",
+        "aiVisionNotes": "The procedural render preserves the compact silhouette, dark material hierarchy, perforated front, centered wordmark, and six-key control deck across multiple views."
+      }
+    },
+    {
+      "timestamp": "2026-07-27T02:59:54.502321+00:00",
+      "passId": "material-pass",
+      "estimatedFidelity": 0.82,
+      "aiVisionScore": 0.82,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.9,
+        "formDetail": 0.86,
+        "materialSurface": 0.82,
+        "lightingCamera": 0.86
+      },
+      "featureReviews": [
+        {
+          "id": "dark-material-separation",
+          "score": 0.81
+        }
+      ],
+      "action": "continue",
+      "summary": "Charcoal polymer, dark bezel, painted grille, rubber controls, and silver mark remain distinct.",
+      "matched": [
+        "rounded shell",
+        "layered bezel",
+        "dense grille",
+        "top control deck",
+        "responsive presentation"
+      ],
+      "mismatches": [
+        "rear and underside remain inferred from a single reference"
+      ],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [
+        "review\\reference-final.png",
+        "review\\front-v2.png",
+        "review\\top-v2.png",
+        "review\\explode-v2.png",
+        "review\\mobile-approved-v2.png"
+      ],
+      "visualEvidence": {
+        "referenceScreenshot": "reference\\bose-speaker.png",
+        "renderScreenshot": "review\\reference-final.png",
+        "comparisonImage": "review\\comparison-final.png",
+        "cameraView": "multi-angle",
+        "notes": "Desktop, portrait, front, top, exploded, picking, and canvas-pixel checks passed.",
+        "aiVisionNotes": "The procedural render preserves the compact silhouette, dark material hierarchy, perforated front, centered wordmark, and six-key control deck across multiple views."
+      }
+    },
+    {
+      "timestamp": "2026-07-27T02:59:54.748496+00:00",
+      "passId": "surface-pass",
+      "estimatedFidelity": 0.85,
+      "aiVisionScore": 0.85,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.9,
+        "formDetail": 0.86,
+        "materialSurface": 0.82,
+        "lightingCamera": 0.86
+      },
+      "featureReviews": [
+        {
+          "id": "front-face-system",
+          "score": 0.87
+        }
+      ],
+      "action": "continue",
+      "summary": "Perforation field, shell grain, seams, icons, and wordmark remain legible at review distance.",
+      "matched": [
+        "rounded shell",
+        "layered bezel",
+        "dense grille",
+        "top control deck",
+        "responsive presentation"
+      ],
+      "mismatches": [
+        "rear and underside remain inferred from a single reference"
+      ],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [
+        "review\\reference-final.png",
+        "review\\front-v2.png",
+        "review\\top-v2.png",
+        "review\\explode-v2.png",
+        "review\\mobile-approved-v2.png"
+      ],
+      "visualEvidence": {
+        "referenceScreenshot": "reference\\bose-speaker.png",
+        "renderScreenshot": "review\\reference-final.png",
+        "comparisonImage": "review\\comparison-final.png",
+        "cameraView": "multi-angle",
+        "notes": "Desktop, portrait, front, top, exploded, picking, and canvas-pixel checks passed.",
+        "aiVisionNotes": "The procedural render preserves the compact silhouette, dark material hierarchy, perforated front, centered wordmark, and six-key control deck across multiple views."
+      }
+    },
+    {
+      "timestamp": "2026-07-27T02:59:55.001864+00:00",
+      "passId": "lighting-pass",
+      "estimatedFidelity": 0.84,
+      "aiVisionScore": 0.84,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.9,
+        "formDetail": 0.86,
+        "materialSurface": 0.82,
+        "lightingCamera": 0.86
+      },
+      "featureReviews": [
+        {
+          "id": "dark-material-separation",
+          "score": 0.82
+        }
+      ],
+      "action": "continue",
+      "summary": "ACES studio lighting preserves black-on-black separation and a soft grounded shadow.",
+      "matched": [
+        "rounded shell",
+        "layered bezel",
+        "dense grille",
+        "top control deck",
+        "responsive presentation"
+      ],
+      "mismatches": [
+        "rear and underside remain inferred from a single reference"
+      ],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [
+        "review\\reference-final.png",
+        "review\\front-v2.png",
+        "review\\top-v2.png",
+        "review\\explode-v2.png",
+        "review\\mobile-approved-v2.png"
+      ],
+      "visualEvidence": {
+        "referenceScreenshot": "reference\\bose-speaker.png",
+        "renderScreenshot": "review\\reference-final.png",
+        "comparisonImage": "review\\comparison-final.png",
+        "cameraView": "multi-angle",
+        "notes": "Desktop, portrait, front, top, exploded, picking, and canvas-pixel checks passed.",
+        "aiVisionNotes": "The procedural render preserves the compact silhouette, dark material hierarchy, perforated front, centered wordmark, and six-key control deck across multiple views."
+      }
+    },
+    {
+      "timestamp": "2026-07-27T02:59:55.264163+00:00",
+      "passId": "interaction-pass",
+      "estimatedFidelity": 0.9,
+      "aiVisionScore": 0.9,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.9,
+        "formDetail": 0.86,
+        "materialSurface": 0.82,
+        "lightingCamera": 0.86
+      },
+      "featureReviews": [],
+      "action": "continue",
+      "summary": "Orbit, deterministic views, picking, rotation, and scale-based explode operate with stable pivots.",
+      "matched": [
+        "rounded shell",
+        "layered bezel",
+        "dense grille",
+        "top control deck",
+        "responsive presentation"
+      ],
+      "mismatches": [
+        "rear and underside remain inferred from a single reference"
+      ],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [
+        "review\\reference-final.png",
+        "review\\front-v2.png",
+        "review\\top-v2.png",
+        "review\\explode-v2.png",
+        "review\\mobile-approved-v2.png"
+      ],
+      "visualEvidence": {
+        "referenceScreenshot": "reference\\bose-speaker.png",
+        "renderScreenshot": "review\\reference-final.png",
+        "comparisonImage": "review\\comparison-final.png",
+        "cameraView": "multi-angle",
+        "notes": "Desktop, portrait, front, top, exploded, picking, and canvas-pixel checks passed.",
+        "aiVisionNotes": "The procedural render preserves the compact silhouette, dark material hierarchy, perforated front, centered wordmark, and six-key control deck across multiple views."
+      }
+    },
+    {
+      "timestamp": "2026-07-27T02:59:55.520192+00:00",
+      "passId": "optimization-pass",
+      "estimatedFidelity": 0.88,
+      "aiVisionScore": 0.88,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {
+        "silhouetteProportion": 0.88,
+        "componentStructure": 0.9,
+        "formDetail": 0.86,
+        "materialSurface": 0.82,
+        "lightingCamera": 0.86
+      },
+      "featureReviews": [],
+      "action": "continue",
+      "summary": "Dense grille detail uses one procedural texture while controls remain independently pickable.",
+      "matched": [
+        "rounded shell",
+        "layered bezel",
+        "dense grille",
+        "top control deck",
+        "responsive presentation"
+      ],
+      "mismatches": [
+        "rear and underside remain inferred from a single reference"
+      ],
+      "specFixes": [],
+      "codeFixes": [],
+      "evidence": [
+        "review\\reference-final.png",
+        "review\\front-v2.png",
+        "review\\top-v2.png",
+        "review\\explode-v2.png",
+        "review\\mobile-approved-v2.png"
+      ],
+      "visualEvidence": {
+        "referenceScreenshot": "reference\\bose-speaker.png",
+        "renderScreenshot": "review\\reference-final.png",
+        "comparisonImage": "review\\comparison-final.png",
+        "cameraView": "multi-angle",
+        "notes": "Desktop, portrait, front, top, exploded, picking, and canvas-pixel checks passed.",
+        "aiVisionNotes": "The procedural render preserves the compact silhouette, dark material hierarchy, perforated front, centered wordmark, and six-key control deck across multiple views."
+      }
+    }
+  ],
+  "lodPlan": [
+    {
+      "tier": "near",
+      "distance": 0,
+      "strategy": "full component tree and material layers"
+    },
+    {
+      "tier": "far",
+      "distance": 30,
+      "strategy": "merge static components and reduce local feature geometry"
+    }
+  ],
+  "performanceBudget": {
+    "qualityPriority": "reference-fidelity",
+    "targetTriangles": 250000,
+    "maxDrawCalls": 160,
+    "textureSize": 2048,
+    "fpsTarget": 30,
+    "optimizationPolicy": "Reach accepted visual fidelity first, then optimize without removing reference-critical geometry or surface layers."
+  },
+  "lightingFromPhoto": [
+    "Large cool-white key light above and camera-left, intensity 3.2, soft penumbra.",
+    "Broad neutral fill from camera-right/front, intensity 1.4, preserving dark grille detail.",
+    "Soft top-rear rim and white studio environment, exposure 1.05 with ACES filmic tone mapping; ambient occlusion and soft contact shadow ground the feet."
+  ],
+  "proceduralStrategy": [
+    "Author the continuous body with high-segment rounded geometry and separate shallow front layers.",
+    "Generate the grille as an independent procedural alpha and roughness texture so holes remain dense without excessive draw calls.",
+    "Create six named button meshes and canvas-rendered icon textures for interaction-ready controls.",
+    "Render the BOSE wordmark to a transparent high-resolution CanvasTexture positioned above the grille.",
+    "Keep inferred rear and underside parts restrained and mark them lower confidence.",
+    "Expose root.userData.sculptRuntime for deterministic views, part picking, rotation, and scale-based exploded layout."
+  ],
+  "animationAnchors": [
+    "root supports whole-object rotation and turntable playback",
+    "front-assembly, top-assembly, grille, buttons, rear panel, and feet keep stable local pivots for scale-based explode",
+    "each of the six top keys is independently named and pickable"
+  ],
+  "destructionAnchors": [
+    "front assembly detaches along the visible perimeter seam",
+    "control deck and rear service panel detach from their parent assembly without changing child local coordinates"
+  ],
+  "risks": [
+    "Single-view reference leaves the rear, underside, and exact depth uncertain; inferred details remain deliberately subdued.",
+    "Black-on-black materials can lose separation; lighting and roughness contrast must preserve the bezel, shell, and grille layers.",
+    "Dense perforations can alias on mobile; generated texture resolution and mipmapping require screenshot review.",
+    "BOSE is a third-party trademark reproduced solely to match the user-supplied reference image."
+  ],
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "Bose Compact Speaker portable speaker rounded enclosure perforated metal grille satin black plastic rubber PBR",
+    "index": {
+      "status": "rebuilt",
+      "reason": "missing",
+      "fingerprint": "ac4f0bc9028e34083dbb5d5531ae3df7699c8e7641d5f8e6d42e7492ea1be1d0"
+    },
+    "matches": [
+      {
+        "record_id": "core.description-pbr-vocabulary-caption-calibration",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.description_conventions[7]",
+        "score": 5.5504900701,
+        "snippets": [
+          "... trúc, không chỉ văn xuôi. Recognition cues: A reconstruction-ready description states measured-style values, e.g. 'raw metal reflectance sRGB 180-255' or 'dielectric F0 ≈ 0.04', not just 'shiny' or 'metallic-looking' Dấu hiệu nhận diện: ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.description_conventions[7]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      },
+      {
+        "record_id": "core.shader-mapping-capsulegeometry-rounded-edge-components",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.rendering_shader_mapping[6]",
+        "score": 5.386043518442,
+        "snippets": [
+          "Maps to components with hemispherical rounded ends. Ánh xạ tới các bộ phận có đầu bo tròn dạng bán cầu. Recognition cues: Rod-like part with distinctly rounded (not flat-cut) ends, e.g. a knife spine or a safety lever Dấu hiệu nhận diện: Bộ phận ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.rendering_shader_mapping[6]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      },
+      {
+        "record_id": "core.pbr-hand-painted-vs-pbr-texture",
+        "file_path": "docs/raw/img2threejs-skill-dataset.json",
+        "heading": null,
+        "key_path": "categories.material_pbr[12]",
+        "score": 4.661903223664,
+        "snippets": [
+          "... baked directly into color (static, stylized) from textures that respond dynamically to scene lighting via separate PBR channels. Phân biệt kết cấu có ánh sáng được nướng trực tiếp vào màu (tĩnh, cách điệu) với kết cấu phản hồi động ..."
+        ],
+        "source_refs": [
+          {
+            "path": "docs/raw/img2threejs-skill-dataset.json",
+            "heading": null,
+            "key_path": "categories.material_pbr[12]"
+          }
+        ],
+        "evidence_refs": [
+          {
+            "kind": "source",
+            "ref": "docs/raw/img2threejs-skill-dataset.json",
+            "note": "img2threejs NotebookLM research distillation"
+          }
+        ]
+      }
+    ]
+  }
+}
